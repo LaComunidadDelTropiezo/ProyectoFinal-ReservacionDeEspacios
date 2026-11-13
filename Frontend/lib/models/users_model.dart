@@ -33,7 +33,7 @@ class Usuario {
       id: data['id'] as String,
       nombre: data['nombre'] as String,
       imagen: data['imagen'] as String,
-      rol: data['rol']
+      rol: data['rol'] as String
     );
   }
 }
