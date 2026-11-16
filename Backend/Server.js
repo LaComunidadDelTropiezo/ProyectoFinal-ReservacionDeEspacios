@@ -1,17 +1,26 @@
 require('dotenv').config({ override: true });
 const express = require('express');
 const cors = require('cors');
-
+//const routes = require('./routes/rutas.js');
+const authRoutes = require('./routes/auth.routas.js');
+const espacioRoutes = require('./routes/espacio.routes.js');
+const prestamoRoutes = require('./routes/prestamo.routes.js');
 const pool = require('./db/conexion');
 const app = express();
-const PORT = 3306;
+const PORT = process.env.PORT || 3000;
 
 app.use(cors());
 app.use(express.json());
 
 app.get('/', (req, res) => {
-    res.send('API Prestamos de espacios funcionando correctamente! Fernando');
+    res.send('API Prestamos de espacios funcionando correctamente!');
 });
+
+// Rutas principales
+app.use('/api/usuarios', authRoutes);
+app.use('/api/espacios', espacioRoutes);
+app.use('/api/prestamos', prestamoRoutes);
+//app.use('/api/', routes);
 
 async function testConnection() {
     try {
@@ -24,6 +33,5 @@ async function testConnection() {
 
 app.listen(PORT, async () => {
     console.log(`Servidor escuchando en http://localhost:${PORT}`);
-    console.log("Fernando");
     await testConnection(); // <--------------------- se ejecuta al arrancar el servidor
 });
