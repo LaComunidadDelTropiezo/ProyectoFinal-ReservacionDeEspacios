@@ -51,11 +51,20 @@ async function saveResetToken(id, resetToken, expires){
 };
 */
 
+async function updateImagen(imagen, id){
+  const [result] = await connection.query(
+    "UPDATE usuarios SET imagenPerfil = ? WHERE idUsuarios = ?",
+    [imagen, id]
+  );
+  return result.affectedRows;
+};
+
 module.exports = {
     findUserByEmail,
     findUserById,
     findUserByName,
     createUser,
+    updateImagen
     //updateAttempts,
     //saveResetToken
 }
