@@ -29,7 +29,7 @@ async function findPrestamoByCodigo(codigo){
 async function findPrestamoByIdUser(id){
     try{
         const [rows] = await connection.query(
-            "SELECT * FROM prestamo WHERE usuarios_idUsuarios = ?",
+            "SELECT * FROM prestamo WHERE Usuarios_idUsuarios = ?",
             [id]
         );
         return rows;
@@ -49,19 +49,19 @@ async function getAllPrestamos() {
     }
 }
 
-async function insertPrestamo(codigo, estado, fechaInicio, fechaFin, horarioInicio, horarioFin, espacio_idEspacio, usuarios_idUsuarios) {
+async function insertPrestamo(codigo, estado, fechaInicio, fechaFin, horarioInicio, horarioFin, Espacio_idEspacio, Usuarios_idUsuarios) {
     const [result] = await connection.query(
-        'INSERT INTO prestamo (codigo, estado, fechaInicio, fechaFin, horarioInicio, horarioFin, espacio_idEspacio, usuarios_idUsuarios) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
-        [codigo, estado, fechaInicio, fechaFin, horarioInicio, horarioFin, espacio_idEspacio, usuarios_idUsuarios]
+        'INSERT INTO prestamo (codigo, estado, fechaInicio, fechaFin, horarioInicio, horarioFin, Espacio_idEspacio, Usuarios_idUsuarios) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+        [codigo, estado, fechaInicio, fechaFin, horarioInicio, horarioFin, Espacio_idEspacio, Usuarios_idUsuarios]
     );
     console.log(result);
     return result.insertId;
 }
 
-async function updatePrestamo(codigo, estado, fechaInicio, fechaFin, horarioInicio, horarioFin, espacio_idEspacio, usuarios_idUsuarios, idPrestamo) {
+async function updatePrestamo(codigo, estado, fechaInicio, fechaFin, horarioInicio, horarioFin, Espacio_idEspacio, Usuarios_idUsuarios, idPrestamo) {
     const [result] = await connection.query(
-        'UPDATE prestamo SET codigo = ?, estado = ?, fechaInicio = ?, fechaFin = ?, horarioInicio = ?, horarioFin = ?, espacio_idEspacio = ?, usuarios_idUsuarios = ? WHERE idPrestamo = ?',
-        [codigo, estado, fechaInicio, fechaFin, horarioInicio, horarioFin, espacio_idEspacio, usuarios_idUsuarios, idPrestamo]
+        'UPDATE prestamo SET codigo = ?, estado = ?, fechaInicio = ?, fechaFin = ?, horarioInicio = ?, horarioFin = ?, Espacio_idEspacio = ?, Usuarios_idUsuarios = ? WHERE idPrestamo = ?',
+        [codigo, estado, fechaInicio, fechaFin, horarioInicio, horarioFin, Espacio_idEspacio, Usuarios_idUsuarios, idPrestamo]
     );
     return result.affectedRows;
 }

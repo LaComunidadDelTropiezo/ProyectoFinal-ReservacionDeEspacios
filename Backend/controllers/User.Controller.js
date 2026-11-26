@@ -4,12 +4,14 @@ const bcrypt = require('bcryptjs');
 const jwt = require("jsonwebtoken");
 const fetch = require("node-fetch");
 const crypto = require("crypto");
+const fs = require('fs');
 const { 
     findUserByEmail,
     findUserById,
     findUserByName,
-    //findUserByUsername,
     createUser,
+    updateImagen
+    //findUserByUsername,
     //updateAttempts,
     //saveResetToken
 } = require("../models/UserModel.js");
@@ -156,7 +158,8 @@ async function datosUsuario(req, res) {
       usuario: {
         nombre: usuario.nombre,
         apellidos: usuario.apellidos,
-        email: usuario.email
+        email: usuario.email,
+        imagenPerfil: usuario.imagenPerfil
       }
     });
 
@@ -166,11 +169,39 @@ async function datosUsuario(req, res) {
   }
 }
 
+const actualizarImagen = async (req, res) => {
+  console.log("** ENTRAR UPDATE **");
+  try { 
+    if(!req.file){
+      return res.status(400).json({ mensaje: 'No se recibió ninguna imagen' })
+    }
+
+    const { id } = req.user;
+
+    const nombreImagen = req.file.filename;
+    const idImagen = await updateImagen(nombreImagen, id);
+    res.status(201).json({
+      msg: "La imagen se guardo correctamente",
+      id: idImagen,
+      nombre: nombreImagen
+    });
+  } catch (error) { 
+    console.error('Error al guardar imagen:', error); 
+    if(req.file){
+      fs.unlink(req.file.path, (err) => {
+        if (err) console.error(err);
+      });
+    }
+    res.status(500).json({ mensaje: 'Error al guardar la imagen' }); 
+  } 
+}; 
+
 module.exports = {
     //validarCaptcha,
     register,
     login,
     esUsuario,
     esAdmin,
-    datosUsuario
+    datosUsuario,
+    actualizarImagen
 }
