@@ -1,9 +1,14 @@
 import 'package:material_ui/material_ui.dart';
+
+// Paginas
 import 'pages/pantalla_principal.dart';
 import 'pages/pantalla_inicio_sesion.dart';
 import 'pages/pantalla_nueva.dart';
 import 'pages/pantalla_detalle.dart';
 import 'pages/pantalla_404.dart';
+
+// Clases
+import 'models/users_model.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -43,7 +48,10 @@ class PersistentAppBar extends StatefulWidget {
 
 class _PersistentAppBarState extends State<PersistentAppBar> {
   bool sesionActiva = false;
-  bool administrador = false;
+
+  // TODO(AdrianoE-Dgz): Implementar stream de usuario para que se comparta la información a través de todos los widgets
+  // Usuario puede ser null
+  Usuario? user;
 
   // TODO(AdrianoE-Dgz): Función para comprobar que los accesos del usuario sean correctos
 
