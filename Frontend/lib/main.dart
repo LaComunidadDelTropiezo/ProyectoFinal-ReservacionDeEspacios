@@ -5,11 +5,11 @@ import 'pages/pantalla_detalle.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(const NexaSoftApp());
+  runApp(const ReservaulasApp());
 }
 
-class NexaSoftApp extends StatelessWidget {
-  const NexaSoftApp({super.key});
+class ReservaulasApp extends StatelessWidget {
+  const ReservaulasApp({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -26,10 +26,55 @@ class NexaSoftApp extends StatelessWidget {
           centerTitle: false,
         ),
       ),
+      home: PersistentAppBar(),
+    );
+  }
+}
+
+class PersistentAppBar extends StatelessWidget {
+  const PersistentAppBar({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text("Reservaulas"),
+        actions: [
+          IconButton(
+            icon: Icon(Icons.settings),
+            onPressed: () {
+              // Navigate to a settings page
+              Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => SettingsPage()),
+              );
+            },
+          ),
+        ],
+      ),
+      body: NavigationWidget(), // This handles screen transitions
+    );
+  }
+}
+
+class NavigationWidget extends StatelessWidget {
+  const NavigationWidget({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Navigator(
       initialRoute: '/',
-      routes: {
-        '/': (context) => const PantallaPrincipal(),
-        '/reservacion':(context) =>  PantallaNueva(gestor: gestor)
+      onGenerateRoute: (RouteSettings settings) {
+        Widget page;
+        switch (settings.name) {
+          case '/':PantallaPrincipal();
+            break;
+          case '/page2':
+            page = PantallaNueva(gestor: gestor);
+            break;
+          default:
+            page = Page1();
+        }
+        return MaterialPageRoute(builder: (_) => page);
       },
     );
   }
