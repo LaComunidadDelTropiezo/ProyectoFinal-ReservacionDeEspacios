@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 
 // Paginas
@@ -50,13 +52,13 @@ class _PersistentAppBarState extends State<PersistentAppBar> {
   bool sesionActiva = false;
 
   // TODO(AdrianoE-Dgz): Implementar stream de usuario para que se comparta la información a través de todos los widgets
-  // Usuario puede ser null
-  Usuario? user;
+  late UsuarioController user;
 
   // TODO(AdrianoE-Dgz): Función para comprobar que los accesos del usuario sean correctos
 
   @override
   void initState() {
+    user = UsuarioController();
     super.initState();
   }
 
@@ -88,7 +90,7 @@ class _PersistentAppBarState extends State<PersistentAppBar> {
           ),
         ],
       ),
-      body: NavigationWidget(), // This handles screen transitions
+      body: NavigationWidget(user: user), // This handles screen transitions
     );
   }
 }
@@ -96,7 +98,9 @@ class _PersistentAppBarState extends State<PersistentAppBar> {
 // Aquí es donde se configura la navegación de la página
 
 class NavigationWidget extends StatelessWidget {
-  const NavigationWidget({super.key});
+  final UsuarioController user;
+
+  const NavigationWidget({super.key, required this.user});
 
   // TODO(AdrianoE-Dgz): Aquí se tendrá que asignar los gestores si es que tenemos uno global, si nó se pone uno ne las páginas que se ocupen
 
@@ -108,13 +112,13 @@ class NavigationWidget extends StatelessWidget {
         Widget page;
         switch (settings.name) {
           case '/':
-            page = PantallaPrincipal();
+            page = PantallaPrincipal(user: user);
             break;
           case '/pedido':
             page = PantallaNueva(gestor: gestor);
             break;
           case '/iniciosesion':
-            page = PantallaInicioSesion();
+            page = PantallaInicioSesion(user: user);
           default:
             page = PantallaError();
         }
@@ -122,5 +126,15 @@ class NavigationWidget extends StatelessWidget {
         return MaterialPageRoute(builder: (_) => page);
       },
     );
+  }
+}
+
+// Esto en teoría debería permitir manejar lo que es el usuario a través de las páginas
+class UsuarioController {
+  final StreamController<Usuario> output = StreamController<Usuario>();
+  late Stream<Usuario> input;
+
+  UsuarioController() {
+    input = output.stream.asBroadcastStream();
   }
 }
