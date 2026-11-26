@@ -1,7 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'pages/pantalla_principal.dart';
+import 'pages/pantalla_inicio_sesion.dart';
 import 'pages/pantalla_nueva.dart';
 import 'pages/pantalla_detalle.dart';
+import 'pages/pantalla_404.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -31,8 +33,24 @@ class ReservaulasApp extends StatelessWidget {
   }
 }
 
-class PersistentAppBar extends StatelessWidget {
+// Aquí es donde se indica la apariencia de la AppBar
+class PersistentAppBar extends StatefulWidget {
   const PersistentAppBar({super.key});
+
+  @override
+  State<PersistentAppBar> createState() => _PersistentAppBarState();
+}
+
+class _PersistentAppBarState extends State<PersistentAppBar> {
+  bool sesionActiva = false;
+  bool administrador = false;
+
+  // TODO(AdrianoE-Dgz): Función para comprobar que los accesos del usuario sean correctos
+
+  @override
+  void initState() {
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -40,13 +58,24 @@ class PersistentAppBar extends StatelessWidget {
       appBar: AppBar(
         title: Text("Reservaulas"),
         actions: [
+          // Si ha iniciado sesión
+          sesionActiva ? 
+          // Muestra icono de usuario
           IconButton(
-            icon: Icon(Icons.settings),
+            icon: Icon(Icons.account_circle),
             onPressed: () {
               // Navigate to a settings page
               Navigator.of(context).push(
                 MaterialPageRoute(builder: (_) => SettingsPage()),
               );
+            },
+          )
+          :
+          // Muestra opción para acceder
+          IconButton(
+            icon: Icon(Icons.login),
+            onPressed: () {
+              Navigator.of(context).pushNamed("/iniciosesion");
             },
           ),
         ],
@@ -56,8 +85,12 @@ class PersistentAppBar extends StatelessWidget {
   }
 }
 
+// Aquí es donde se configura la navegación de la página
+
 class NavigationWidget extends StatelessWidget {
   const NavigationWidget({super.key});
+
+  // TODO(AdrianoE-Dgz): Aquí se tendrá que asignar los gestores si es que tenemos uno global, si nó se pone uno ne las páginas que se ocupen
 
   @override
   Widget build(BuildContext context) {
@@ -66,14 +99,18 @@ class NavigationWidget extends StatelessWidget {
       onGenerateRoute: (RouteSettings settings) {
         Widget page;
         switch (settings.name) {
-          case '/':PantallaPrincipal();
+          case '/':
+            page = PantallaPrincipal();
             break;
-          case '/page2':
+          case '/pedido':
             page = PantallaNueva(gestor: gestor);
             break;
+          case '/iniciosesion':
+            page = PantallaInicioSesion();
           default:
-            page = Page1();
+            page = PantallaError();
         }
+
         return MaterialPageRoute(builder: (_) => page);
       },
     );
