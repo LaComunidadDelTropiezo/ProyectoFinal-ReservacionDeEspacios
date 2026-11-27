@@ -106,7 +106,9 @@ async function login(req, res){
       usuario: {
         // user: usuario.user,
         nombre: usuario.nombre,
+        apellidos: usuario.apellidos,
         email: usuario.email,
+        imagen: usuario.imagenPerfil,
         rol: usuario.rol
       }
     });
