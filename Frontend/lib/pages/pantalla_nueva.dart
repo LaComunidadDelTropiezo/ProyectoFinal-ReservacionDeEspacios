@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+/*import 'package:material_ui/material_ui.dart';
 import '../models/loan_model.dart';
 
 class PantallaNueva extends StatefulWidget {
@@ -105,4 +105,4 @@ class _PantallaNuevaState extends State<PantallaNueva> {
       ),
     );
   }
-}
+}*/

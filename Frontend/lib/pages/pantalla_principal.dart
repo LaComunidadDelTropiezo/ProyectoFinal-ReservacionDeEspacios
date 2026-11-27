@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+/*import 'package:flutter/material.dart';
 import '../model/incidencia.dart';
 import '../services/gestor_incidencias.dart';
 import 'pantalla_detalle.dart';
@@ -263,4 +263,4 @@ class _PantallaPrincipalState extends State<PantallaPrincipal> {
                 ),
     );
   }
-}
+}*/

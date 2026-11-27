@@ -1,7 +1,12 @@
 import 'package:material_ui/material_ui.dart';
-import 'pages/pantalla_principal.dart';
-import 'pages/pantalla_nueva.dart';
-import 'pages/pantalla_detalle.dart';
+//import 'pages/pantalla_principal.dart';
+import 'pages/pantalla_inicio_sesion.dart';
+import 'API/user_calls.dart';
+//import 'pages/pantalla_nueva.dart';
+//import 'pages/pantalla_detalle.dart';
+
+import 'package:catppuccin_flutter/catppuccin_flutter.dart';
+import 'theme.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -16,20 +21,17 @@ class NexaSoftApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'NexaSoft | Mesa de ayuda',
-      theme: ThemeData(
-        useMaterial3: true,
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF174C83)),
-        scaffoldBackgroundColor: const Color(0xFFF5F7FA),
-        appBarTheme: const AppBarTheme(
-          backgroundColor: Color(0xFF174C83),
-          foregroundColor: Colors.white,
-          centerTitle: false,
-        ),
-      ),
-      initialRoute: '/',
+      theme: catppuccinTheme(catppuccin.latte),
+      initialRoute: 'login',
       routes: {
-        '/': (context) => const PantallaPrincipal(),
-        '/reservacion':(context) =>  PantallaNueva(gestor: gestor)
+        'login':(context) => LoginPage(
+          authService: AuthService(),
+          onLogin: (usuario){
+            Navigator.pushReplacementNamed(context, '/');
+          },
+        ),
+        /*'/': (context) => const PantallaPrincipal(),
+        '/reservacion':(context) =>  PantallaNueva(gestor: gestor)*/
       },
     );
   }
