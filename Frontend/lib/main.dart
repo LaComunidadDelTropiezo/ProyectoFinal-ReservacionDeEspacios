@@ -25,7 +25,7 @@ class ReservaulasApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'NexaSoft | Mesa de ayuda',
+      title: 'Reservaulas | Mesa de ayuda',
       theme: catppuccinTheme(catppuccin.latte),
       home: PersistentAppBar(),
     );
@@ -110,7 +110,7 @@ class NavigationWidget extends StatelessWidget {
             page = PantallaNueva(gestor: gestor);
             break;
           case '/iniciosesion':
-            page = PantallaInicioSesion(user: user);
+            page = LoginPage(user: user);
           default:
             page = PantallaError();
         }
