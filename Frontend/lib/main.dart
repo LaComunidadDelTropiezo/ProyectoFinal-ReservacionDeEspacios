@@ -1,6 +1,7 @@
 import 'dart:async';
-
+import 'package:catppuccin_flutter/catppuccin_flutter.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:proyectofinal_reservaciondeespacios/theme.dart';
 
 // Paginas
 import 'pages/pantalla_principal.dart';
@@ -25,16 +26,7 @@ class ReservaulasApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'NexaSoft | Mesa de ayuda',
-      theme: ThemeData(
-        useMaterial3: true,
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF174C83)),
-        scaffoldBackgroundColor: const Color(0xFFF5F7FA),
-        appBarTheme: const AppBarTheme(
-          backgroundColor: Color(0xFF174C83),
-          foregroundColor: Colors.white,
-          centerTitle: false,
-        ),
-      ),
+      theme: catppuccinTheme(catppuccin.latte),
       home: PersistentAppBar(),
     );
   }
