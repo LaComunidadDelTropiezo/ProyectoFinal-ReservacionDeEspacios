@@ -6,11 +6,13 @@ const authRoutes = require('./routes/auth.routas.js');
 const espacioRoutes = require('./routes/espacio.routes.js');
 const prestamoRoutes = require('./routes/prestamo.routes.js');
 const pool = require('./db/conexion');
+const path = require('path');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.use(cors());
 app.use(express.json());
+app.use('/images', express.static(path.join(__dirname, 'images')));
 
 app.get('/', (req, res) => {
     res.send('API Prestamos de espacios funcionando correctamente!');

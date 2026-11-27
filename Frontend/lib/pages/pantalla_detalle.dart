@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
-import '../model/incidencia.dart';
+/*import 'package:material_ui/material_ui.dart';
+import '../models/incidencia.dart';
 import '../services/gestor_incidencias.dart';
 
 class PantallaDetalle extends StatefulWidget {
@@ -114,4 +114,4 @@ class _PantallaDetalleState extends State<PantallaDetalle> {
             ),
     );
   }
-}
+}*/

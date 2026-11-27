@@ -1,4 +1,6 @@
-import 'package:material_ui/material_ui.dart';
+/*import 'package:flutter/material.dart';
+import '../model/incidencia.dart';
+import '../services/gestor_incidencias.dart';
 import 'pantalla_detalle.dart';
 import 'pantalla_nueva.dart';
 
@@ -10,6 +12,7 @@ class PantallaPrincipal extends StatefulWidget {
 }
 
 class _PantallaPrincipalState extends State<PantallaPrincipal> {
+  final GestorIncidencias g = GestorIncidencias();
   bool cargando = true;
   String? error; // Si tiene signo de pregunta es que puede que sea null
   String busqueda = '';
@@ -90,7 +93,50 @@ class _PantallaPrincipalState extends State<PantallaPrincipal> {
   @override
   Widget build(BuildContext context) {
     final items = g.buscar(busqueda, filtroEstado, filtroPrioridad);
-    return cargando
+    return Scaffold(
+      // appBar: cabecera de tu aplicación, tiene titulo, logos, etc
+      appBar: AppBar(
+        title: const Text('NexaSoft | Incidencias'),
+        actions: [
+          IconButton(
+            tooltip: 'Restablecer datos de demostración',
+            onPressed: () async {
+              final aceptar = await showDialog<bool>(
+                context: context,
+                builder: (ctx) => AlertDialog(
+                  title: const Text('Restablecer demostración'),
+                  content: const Text('Se descartarán los cambios locales y se cargarán las incidencias iniciales.'),
+                  actions: [
+                    TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancelar')),
+                    FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Restablecer')),
+                  ],
+                ),
+              );
+              if (aceptar != true) return;
+              try {
+                await g.reiniciarDemo();
+                if (mounted) setState(() {});
+              } catch (e) {
+                if (mounted) {
+                  ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Error al reiniciar: $e')));
+                }
+              }
+            },
+            icon: const Icon(Icons.restart_alt),
+          ),
+        ],
+      ),
+
+      floatingActionButton: cargando || error != null
+          ? null
+          : FloatingActionButton.extended(
+              onPressed: abrirFormulario,
+              label: const Text('Nueva incidencia'),
+              icon: const Icon(Icons.add),
+            ),
+      
+      // Body: Información tal cual de la aplicación
+      body: cargando
           ? const Center(child: CircularProgressIndicator())
           : error != null
               ? Center(child: Padding(
@@ -214,6 +260,7 @@ class _PantallaPrincipalState extends State<PantallaPrincipal> {
                       ],
                     ),
                   ),
-                );
+                ),
+    );
   }
-}
+}*/
