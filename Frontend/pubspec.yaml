@@ -41,6 +41,7 @@ dependencies:
   shared_preferences: ^2.5.6
   catppuccin_flutter: ^1.0.0
 
+  material_ui: any
 dev_dependencies:
   flutter_test:
     sdk: flutter

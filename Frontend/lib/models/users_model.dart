@@ -9,12 +9,16 @@
 class Usuario {
   final String id; // Más que un número puede ser tal cual el tag de usuario imo
   final String nombre;
+  final String apellidos;
+  final String email;
   final String imagen;
   final String rol;
 
   Usuario({
     required this.id,
     required this.nombre,
+    required this.apellidos,
+    required this.email,
     required this.imagen,
     required this.rol,
   });
@@ -32,6 +36,8 @@ class Usuario {
     return Usuario(
       id: data['id'] as String,
       nombre: data['nombre'] as String,
+      apellidos: data['apellidos'] as String,
+      email: data['email'] as String,
       imagen: data['imagen'] as String,
       rol: data['rol'] as String
     );
