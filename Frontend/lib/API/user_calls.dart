@@ -19,11 +19,11 @@ class UserCalls {
   final secureStorage = const FlutterSecureStorage();
   
   final clave = 'nexasoft_user_v1';
-  final String url = 'https://your-site.com/endpoint';
+  final String url = 'http://localhost:3000';
 
   Future<void> registrarUsuario(String nombre, String apellidos, String email, String password) async {
     final res = await http.post(
-      Uri.parse('$url/register'),
+      Uri.parse('$url/api/usuarios/register'),
       headers: {
         'Content-Type': 'application/json',
       },
@@ -44,9 +44,9 @@ class UserCalls {
     }
   }
 
-  Future<Usuario?> iniciarSesion(String user, String password) async {
+  Future<Usuario> iniciarSesion(String user, String password) async {
     final res = await http.post(
-      Uri.parse('$url/login'),
+      Uri.parse('$url/api/usuarios/login'),
       headers: {
         'Content-Type': 'application/json',
       },
@@ -62,13 +62,17 @@ class UserCalls {
       await secureStorage.write(key: 'jwt', value: data['token']);
       await prefs.setString(clave, jsonEncode(data['usuario']));
 
+      // Se atora aquí por alguna razon
       final loggedUser = Usuario.fromJson(
-        data['usuario']
+        data['usuario'] as Map<String, dynamic>
       );
+
+      print("Despues de loggedUser");
+
 
       return loggedUser;
     }
-    else{
+    else {
       final data = jsonDecode(res.body);
       throw AuthException(data['msg'] ?? 'Error al iniciar sesion');
     }

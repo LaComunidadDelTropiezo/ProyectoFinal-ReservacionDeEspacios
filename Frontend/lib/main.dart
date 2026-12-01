@@ -5,7 +5,7 @@ import 'package:proyectofinal_reservaciondeespacios/theme.dart';
 
 // Paginas
 import 'pages/pantalla_principal.dart';
-//import 'pages/pantalla_inicio_sesion.dart';
+import 'pages/pantalla_inicio_sesion.dart';
 //import 'pages/pantalla_nueva.dart';
 //import 'pages/pantalla_detalle.dart';
 import 'pages/pantalla_404.dart';
@@ -46,8 +46,6 @@ class _PersistentAppBarState extends State<PersistentAppBar> {
   // TODO(AdrianoE-Dgz): Implementar stream de usuario para que se comparta la información a través de todos los widgets
   late UsuarioController user;
 
-  // TODO(AdrianoE-Dgz): Función para comprobar que los accesos del usuario sean correctos
-
   @override
   void initState() {
     user = UsuarioController();
@@ -59,30 +57,29 @@ class _PersistentAppBarState extends State<PersistentAppBar> {
     return Scaffold(
       appBar: AppBar(
         title: Text("Reservaulas"),
-        /*actions: [
+        actions: [
           // Si ha iniciado sesión
           sesionActiva ? 
           // Muestra icono de usuario
           IconButton(
             icon: Icon(Icons.account_circle),
-            onPressed: () {
-              // Navigate to a settings page
-              Navigator.of(context).push(
-                MaterialPageRoute(builder: (_) => SettingsPage()),
-              );
-            },
+            onPressed: () => print("Soy ${user.input.toString()}"),
           )
           :
           // Muestra opción para acceder
           IconButton(
-            icon: Icon(Icons.login),
+            icon: Icon(Icons.login, color: Theme.of(context).primaryColorDark,),
             onPressed: () {
-              Navigator.of(context).pushNamed("/iniciosesion");
+              Navigator.of(context).pushReplacement(
+                MaterialPageRoute<void>(
+                  builder: (context) => LoginPage(user: user),
+                ),
+              );
             },
           ),
-        ],*/
+        ],
       ),
-      body: NavigationWidget(user: user), // This handles screen transitions
+      body: NavigationWidget(user: user),
     );
   }
 }
@@ -94,8 +91,6 @@ class NavigationWidget extends StatelessWidget {
 
   const NavigationWidget({super.key, required this.user});
 
-  // TODO(AdrianoE-Dgz): Aquí se tendrá que asignar los gestores si es que tenemos uno global, si nó se pone uno ne las páginas que se ocupen
-
   @override
   Widget build(BuildContext context) {
     return Navigator(
@@ -106,18 +101,21 @@ class NavigationWidget extends StatelessWidget {
           case '/':
             page = PantallaPrincipal();
             break;
-          /*case '/pedido':
+            /*
+          case '/pedido':
             page = PantallaNueva(gestor: gestor);
             break;
-          case '/iniciosesion':
+          */
+          case '/login':
             page = LoginPage(user: user);
-            */
+            break;
           default:
             page = PantallaError();
         }
 
         return MaterialPageRoute(builder: (_) => page);
       },
+      onUnknownRoute: (RouteSettings settings) => MaterialPageRoute(builder: (_) => PantallaError()),
     );
   }
 }

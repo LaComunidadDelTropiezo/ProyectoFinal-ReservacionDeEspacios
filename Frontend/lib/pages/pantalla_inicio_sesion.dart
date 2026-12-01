@@ -26,7 +26,7 @@ class _LoginPageState extends State<LoginPage> {
   String? _errorMessage;
 
   void onLogin(Usuario loggedUser) {
-    Navigator.of(context).pushNamed("/");
+    Navigator.of(context).pushReplacementNamed("/");
   }
 
   Future<void> _login() async{
@@ -53,7 +53,7 @@ class _LoginPageState extends State<LoginPage> {
     } catch (_) {
       if (!mounted) return;
       setState(() {
-        _errorMessage = 'Error al cerrar sesion';
+        _errorMessage = 'Error al iniciar sesion';
       });
     } finally{
       if (mounted) setState(() => _loading = false);
