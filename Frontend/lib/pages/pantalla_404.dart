@@ -12,6 +12,6 @@ class PantallaError extends StatelessWidget {
           Text("Asegurese de haber")
         ],
       ),
-    )
+    );
   }
 }
