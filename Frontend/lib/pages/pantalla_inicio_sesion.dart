@@ -1,14 +1,15 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:proyectofinal_reservaciondeespacios/main.dart' show UsuarioController;
+import 'package:proyectofinal_reservaciondeespacios/models/users_model.dart';
 import '../API/user_calls.dart';
 
 class LoginPage extends StatefulWidget{
-  final AuthService authService;
-  final ValueChanged<AuthUser> onLogin;
+  final UsuarioController user;
+  final UserCalls authService = UserCalls();
 
-  const LoginPage({
+  LoginPage({
     super.key,
-    required this.authService,
-    required this.onLogin,
+    required this.user
   });
 
   @override
@@ -24,6 +25,10 @@ class _LoginPageState extends State<LoginPage> {
   bool _loading = false;
   String? _errorMessage;
 
+  void onLogin(Usuario loggedUser) {
+    Navigator.of(context).pushNamed("/");
+  }
+
   Future<void> _login() async{
     FocusScope.of(context).unfocus();
     if (!_formKey.currentState!.validate()) return;
@@ -34,13 +39,14 @@ class _LoginPageState extends State<LoginPage> {
     });
 
     try {
-      final user = await widget.authService.login(
+      final user = await widget.authService.iniciarSesion(
         _userController.text,
         _passwordController.text,
       );
 
       if (!mounted) return;
-      widget.onLogin(user);
+
+      onLogin(user!);
     } on AuthException catch (error){
       if (!mounted) return;
       setState(() => _errorMessage = error.mensaje);

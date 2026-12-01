@@ -5,9 +5,9 @@ import 'package:proyectofinal_reservaciondeespacios/theme.dart';
 
 // Paginas
 import 'pages/pantalla_principal.dart';
-import 'pages/pantalla_inicio_sesion.dart';
-import 'pages/pantalla_nueva.dart';
-import 'pages/pantalla_detalle.dart';
+//import 'pages/pantalla_inicio_sesion.dart';
+//import 'pages/pantalla_nueva.dart';
+//import 'pages/pantalla_detalle.dart';
 import 'pages/pantalla_404.dart';
 
 // Clases
@@ -25,7 +25,7 @@ class ReservaulasApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'NexaSoft | Mesa de ayuda',
+      title: 'Reservaulas | Mesa de ayuda',
       theme: catppuccinTheme(catppuccin.latte),
       home: PersistentAppBar(),
     );
@@ -59,7 +59,7 @@ class _PersistentAppBarState extends State<PersistentAppBar> {
     return Scaffold(
       appBar: AppBar(
         title: Text("Reservaulas"),
-        actions: [
+        /*actions: [
           // Si ha iniciado sesión
           sesionActiva ? 
           // Muestra icono de usuario
@@ -80,7 +80,7 @@ class _PersistentAppBarState extends State<PersistentAppBar> {
               Navigator.of(context).pushNamed("/iniciosesion");
             },
           ),
-        ],
+        ],*/
       ),
       body: NavigationWidget(user: user), // This handles screen transitions
     );
@@ -104,13 +104,14 @@ class NavigationWidget extends StatelessWidget {
         Widget page;
         switch (settings.name) {
           case '/':
-            page = PantallaPrincipal(user: user);
+            page = PantallaPrincipal();
             break;
-          case '/pedido':
+          /*case '/pedido':
             page = PantallaNueva(gestor: gestor);
             break;
           case '/iniciosesion':
-            page = PantallaInicioSesion(user: user);
+            page = LoginPage(user: user);
+            */
           default:
             page = PantallaError();
         }
