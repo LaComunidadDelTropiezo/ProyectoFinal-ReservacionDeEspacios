@@ -15,7 +15,7 @@ ThemeData catppuccinTheme(Flavor flavor) {
       colorScheme: ColorScheme(
         background: flavor.base,
         brightness: Brightness.light,
-        error: flavor.surface2,
+        error: flavor.maroon,
         onBackground: flavor.text,
         onError: flavor.red,
         onPrimary: primaryColor,

@@ -58,11 +58,14 @@ class _PersistentAppBarState extends State<PersistentAppBar> {
   @override
   void initState() {
     user = UsuarioController();
+    checkLoggedIn();
     super.initState();
   }
 
   Future<void> checkLoggedIn() async {
     final Usuario? exist = await auth.obtenerDatosUsuario();
+
+    print(exist);
 
     if(exist != null){
       user.output.add(exist);
@@ -87,7 +90,7 @@ class _PersistentAppBarState extends State<PersistentAppBar> {
 
   void sessionStop() {
     setState(() {
-      sesionActiva = true;
+      sesionActiva = false;
     });
   }
 
@@ -100,21 +103,31 @@ class _PersistentAppBarState extends State<PersistentAppBar> {
           // Si ha iniciado sesión
           sesionActiva ? 
           // Muestra icono de usuario
-          Row(children: [
-            GestureDetector(
-              child: image != null ?
-                CircleAvatar(
-                  backgroundImage: NetworkImage(image!),
-                )
-                :
-                CircleAvatar(
-                  backgroundColor: catppuccin.latte.maroon,
-                  child: Text(nombreUser.substring(0,1))
-                )
-              ,
+          Padding(
+            padding: EdgeInsetsGeometry.only(right: 10.0),
+            child: GestureDetector(
+              child: Row(
+                spacing: 5.0,
+                children: [
+                  image != null ?
+                    CircleAvatar(
+                      backgroundImage: NetworkImage(image!),
+                    )
+                    :
+                    CircleAvatar(
+                      backgroundColor: catppuccin.latte.blue,
+                      child: Text(nombreUser.substring(0,1),style: TextStyle(color: Theme.of(context).colorScheme.surface),)
+                    )
+                  ,
+                  Text(nombreUser, style: TextStyle(color: Theme.of(context).colorScheme.shadow))
+                ]
+              ),
+              onTap: () => showDialog<void>(
+                context: context,
+                builder: (context) => AlertDialog(content: UserPage(user: user)),
+              ),
             ),
-            Text(nombreUser)
-          ],)
+          )
           :
           // Muestra opción para acceder
           Row(

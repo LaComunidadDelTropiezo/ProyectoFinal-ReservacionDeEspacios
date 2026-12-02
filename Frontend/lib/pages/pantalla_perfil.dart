@@ -46,7 +46,11 @@ class _UserPageState extends State<UserPage> {
       child: Center(
         child: Column(
           children: [
-            Text("Texto")
+            Text("Texto"),
+            TextButton(
+              onPressed: uploadNewImage,
+              child: Text("Escoger imagen")
+            )
           ]
         )
       )
