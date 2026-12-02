@@ -1,12 +1,14 @@
 import 'dart:async';
-
+import 'package:catppuccin_flutter/catppuccin_flutter.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:proyectofinal_reservaciondeespacios/theme.dart';
 
 // Paginas
 import 'pages/pantalla_principal.dart';
-import 'pages/pantalla_inicio_sesion.dart';
-import 'pages/pantalla_nueva.dart';
-import 'pages/pantalla_detalle.dart';
+import 'pages/pantalla_lista_registros.dart';
+//import 'pages/pantalla_inicio_sesion.dart';
+//import 'pages/pantalla_nueva.dart';
+//import 'pages/pantalla_detalle.dart';
 import 'pages/pantalla_404.dart';
 
 // Clases
@@ -24,17 +26,8 @@ class ReservaulasApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'NexaSoft | Mesa de ayuda',
-      theme: ThemeData(
-        useMaterial3: true,
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF174C83)),
-        scaffoldBackgroundColor: const Color(0xFFF5F7FA),
-        appBarTheme: const AppBarTheme(
-          backgroundColor: Color(0xFF174C83),
-          foregroundColor: Colors.white,
-          centerTitle: false,
-        ),
-      ),
+      title: 'Reservaulas | Mesa de ayuda',
+      theme: catppuccinTheme(catppuccin.latte),
       home: PersistentAppBar(),
     );
   }
@@ -67,7 +60,7 @@ class _PersistentAppBarState extends State<PersistentAppBar> {
     return Scaffold(
       appBar: AppBar(
         title: Text("Reservaulas"),
-        actions: [
+        /*actions: [
           // Si ha iniciado sesión
           sesionActiva ? 
           // Muestra icono de usuario
@@ -88,7 +81,7 @@ class _PersistentAppBarState extends State<PersistentAppBar> {
               Navigator.of(context).pushNamed("/iniciosesion");
             },
           ),
-        ],
+        ],*/
       ),
       body: NavigationWidget(user: user), // This handles screen transitions
     );
@@ -112,13 +105,17 @@ class NavigationWidget extends StatelessWidget {
         Widget page;
         switch (settings.name) {
           case '/':
-            page = PantallaPrincipal(user: user);
+            page = PantallaPrincipal();
             break;
-          case '/pedido':
+          case '/listaregistros':
+            page = PantallaListaRegistros();
+            break;
+          /*case '/pedido':
             page = PantallaNueva(gestor: gestor);
             break;
           case '/iniciosesion':
-            page = PantallaInicioSesion(user: user);
+            page = LoginPage(user: user);
+            */
           default:
             page = PantallaError();
         }
