@@ -70,6 +70,8 @@ class _PersistentAppBarState extends State<PersistentAppBar> {
     if(exist != null){
       user.output.add(exist);
       sessionActive();
+    } else {
+      await auth.cerrarSesion();
     }
   }
 
@@ -88,7 +90,9 @@ class _PersistentAppBarState extends State<PersistentAppBar> {
     );
   }
 
-  void sessionStop() {
+  void sessionStop() async {
+    await auth.cerrarSesion();
+
     setState(() {
       sesionActiva = false;
     });
@@ -105,34 +109,68 @@ class _PersistentAppBarState extends State<PersistentAppBar> {
           // Muestra icono de usuario
           Padding(
             padding: EdgeInsetsGeometry.only(right: 10.0),
-            child: GestureDetector(
-              child: Row(
-                spacing: 5.0,
-                children: [
-                  image != null ?
-                    CircleAvatar(
-                      backgroundImage: NetworkImage(image!),
-                    )
-                    :
-                    CircleAvatar(
-                      backgroundColor: catppuccin.latte.blue,
-                      child: Text(nombreUser.substring(0,1),style: TextStyle(color: Theme.of(context).colorScheme.surface),)
-                    )
-                  ,
-                  Text(nombreUser, style: TextStyle(color: Theme.of(context).colorScheme.shadow))
-                ]
-              ),
-              onTap: () => showDialog<void>(
-                context: context,
-                builder: (context) => AlertDialog(content: UserPage(user: user)),
-              ),
-            ),
+            child: Row(
+              children: [
+                GestureDetector(
+                  child: Row(
+                    spacing: 5.0,
+                    children: [
+                      image != null ?
+                        CircleAvatar(
+                          backgroundImage: NetworkImage(image!),
+                        )
+                        :
+                        CircleAvatar(
+                          backgroundColor: Theme.of(context).primaryColor,
+                          child: Text(nombreUser.substring(0,1),style: TextStyle(color: Theme.of(context).colorScheme.surface),)
+                        )
+                      ,
+                      Text(nombreUser, style: TextStyle(color: Theme.of(context).colorScheme.shadow))
+                    ]
+                  ),
+                  onTap: () => showDialog<void>(
+                    context: context,
+                    builder: (context) => AlertDialog(content: UserPage(user: user)),
+                  ),
+                ),
+                IconButton(
+                  tooltip: "Cerrar Sesión",
+                  icon: Icon(Icons.logout, color: catppuccin.latte.overlay2,),
+                  onPressed: () {
+                    showDialog<void>(
+                        context: context,
+                        builder: (context) => AlertDialog(
+                          title: Text("Cerrar Sesión"),
+                          content: Text("¿Está seguro de cerrar sesión?"),
+                          actions: [
+                            ElevatedButton(
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: Theme.of(context).colorScheme.primaryContainer
+                              ),
+                              onPressed: () {sessionStop(); Navigator.of(context).pop(true);},
+                              child: Text("Si")
+                            ),
+                            ElevatedButton(
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: Theme.of(context).colorScheme.secondaryContainer
+                              ),
+                              onPressed: () => Navigator.of(context).pop(true),
+                              child: Text("No")
+                            )
+                          ],
+                        )
+                    );
+                  },
+                ),
+              ]
+            )
           )
           :
           // Muestra opción para acceder
           Row(
             children: [
               IconButton(
+                tooltip: "Iniciar Sesión",
                 icon: Icon(Icons.login, color: catppuccin.latte.overlay2,),
                 onPressed: () {
                   showDialog<void>(
@@ -142,6 +180,7 @@ class _PersistentAppBarState extends State<PersistentAppBar> {
                 },
               ),
               IconButton(
+                tooltip: "Registrate",
                 icon: Icon(Icons.app_registration_outlined, color: catppuccin.latte.overlay2,),
                 onPressed: () {
                   showDialog<void>(
