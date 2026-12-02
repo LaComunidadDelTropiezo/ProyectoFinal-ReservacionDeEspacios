@@ -44,8 +44,6 @@ class _RegistroPageState extends State<RegistroPage> {
         _passwordController.text
       );
 
-      print(registered);
-
       if (!registered) return;
       if (!mounted) return;
 
