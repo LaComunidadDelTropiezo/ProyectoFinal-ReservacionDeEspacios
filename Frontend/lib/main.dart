@@ -52,6 +52,22 @@ class _PersistentAppBarState extends State<PersistentAppBar> {
     super.initState();
   }
 
+  void sessionActive() {
+    setState(() {
+      sesionActiva = true;
+    });
+
+    user.input.listen(
+      (data) => print(data)
+    );
+  }
+
+  void sessionStop() {
+    setState(() {
+      sesionActiva = true;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -67,19 +83,32 @@ class _PersistentAppBarState extends State<PersistentAppBar> {
           )
           :
           // Muestra opción para acceder
-          IconButton(
-            icon: Icon(Icons.login, color: Theme.of(context).primaryColorDark,),
-            onPressed: () {
-              Navigator.of(context).pushReplacement(
-                MaterialPageRoute<void>(
-                  builder: (context) => LoginPage(user: user),
-                ),
-              );
-            },
-          ),
+          Row(
+            children: [
+              IconButton(
+                icon: Icon(Icons.login, color: catppuccin.latte.overlay2,),
+                onPressed: () {
+                  showDialog<void>(
+                      context: context,
+                      builder: (context) => AlertDialog(content: LoginPage(user: user, activar: sessionActive),)
+                  );
+                },
+              ),
+              IconButton(
+                icon: Icon(Icons.app_registration_outlined, color: catppuccin.latte.overlay2,),
+                onPressed: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (context) => LoginPage(user: user, activar: sessionActive),
+                    ),
+                  );
+                },
+              ),
+            ],
+          )
         ],
       ),
-      body: NavigationWidget(user: user),
+      body: NavigationWidget(user: user, activar: sessionActive, desactivar: sessionStop,),
     );
   }
 }
@@ -88,8 +117,10 @@ class _PersistentAppBarState extends State<PersistentAppBar> {
 
 class NavigationWidget extends StatelessWidget {
   final UsuarioController user;
+  final VoidCallback activar;
+  final VoidCallback desactivar;
 
-  const NavigationWidget({super.key, required this.user});
+  const NavigationWidget({super.key, required this.user, required this.activar, required this.desactivar});
 
   @override
   Widget build(BuildContext context) {
@@ -107,7 +138,7 @@ class NavigationWidget extends StatelessWidget {
             break;
           */
           case '/login':
-            page = LoginPage(user: user);
+            page = LoginPage(user: user, activar: activar);
             break;
           default:
             page = PantallaError();

@@ -39,4 +39,9 @@ class Usuario {
       rol: data['rol']?.toString() ?? ''
     );
   }
+
+  @override
+  String toString() {
+    return "$nombre, $apellidos, $email";
+  }
 }

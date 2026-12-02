@@ -5,11 +5,13 @@ import '../API/user_calls.dart';
 
 class LoginPage extends StatefulWidget{
   final UsuarioController user;
+  final VoidCallback activar;
   final UserCalls authService = UserCalls();
 
   LoginPage({
     super.key,
-    required this.user
+    required this.user,
+    required this.activar
   });
 
   @override
@@ -26,7 +28,10 @@ class _LoginPageState extends State<LoginPage> {
   String? _errorMessage;
 
   void onLogin(Usuario loggedUser) {
-    Navigator.of(context).pushReplacementNamed("/");
+    widget.user.output.add(loggedUser);
+    widget.activar();
+
+    Navigator.of(context).pop();
   }
 
   Future<void> _login() async{
@@ -39,14 +44,14 @@ class _LoginPageState extends State<LoginPage> {
     });
 
     try {
-      final user = await widget.authService.iniciarSesion(
+      final loggedUser = await widget.authService.iniciarSesion(
         _userController.text,
         _passwordController.text,
       );
 
       if (!mounted) return;
 
-      onLogin(user!);
+      onLogin(loggedUser);
     } on AuthException catch (error){
       if (!mounted) return;
       setState(() => _errorMessage = error.mensaje);
@@ -70,13 +75,8 @@ class _LoginPageState extends State<LoginPage> {
   @override
   Widget build(BuildContext context){
 
-    return Scaffold(
-      backgroundColor: const Color(0xFFFFF7ED),
-      body: Center(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(24),
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 430),
+    return ConstrainedBox(
+            constraints: const BoxConstraints(minWidth: 430),
             child: Card(
               elevation: 5,
               color: Colors.white,
@@ -198,9 +198,6 @@ class _LoginPageState extends State<LoginPage> {
                 ),
               ),
             )
-          ),
-        ),
-      ),
     );
   }
 }

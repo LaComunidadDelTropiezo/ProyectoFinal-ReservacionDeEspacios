@@ -67,8 +67,6 @@ class UserCalls {
         data['usuario'] as Map<String, dynamic>
       );
 
-      print("Despues de loggedUser");
-
 
       return loggedUser;
     }
