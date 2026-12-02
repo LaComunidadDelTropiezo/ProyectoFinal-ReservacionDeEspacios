@@ -10,7 +10,7 @@ class Usuario {
   final String nombre;
   final String apellidos;
   final String email;
-  final String imagen;
+  late final String imagen;
   final String rol;
 
   Usuario({
@@ -20,6 +20,10 @@ class Usuario {
     required this.imagen,
     required this.rol,
   });
+
+  Set<String> actualizarImagen(String nombre) => {
+    imagen = nombre
+  };
 
   // De Usuario a Mapa
   Map<String, dynamic> toJson() => {
