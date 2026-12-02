@@ -1,40 +1,67 @@
+import 'dart:async';
+import 'package:catppuccin_flutter/catppuccin_flutter.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:proyectofinal_reservaciondeespacios/theme.dart';
+
+// Paginas
+import 'pages/pantalla_principal.dart';
+import 'pages/pantalla_lista_registros.dart';
+//import 'pages/pantalla_inicio_sesion.dart';
+//import 'pages/pantalla_nueva.dart';
+//import 'pages/pantalla_detalle.dart';
+import 'pages/pantalla_404.dart';
+
+// Clases
+import 'models/users_model.dart';
 
 void main() {
-  runApp(const MyApp());
+  WidgetsFlutterBinding.ensureInitialized();
+  runApp(const ReservaulasApp());
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class ReservaulasApp extends StatelessWidget {
+  const ReservaulasApp({super.key});
 
-  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Flutter Demo',
-      theme: ThemeData(
-        colorScheme: .fromSeed(seedColor: Colors.deepPurple),
-      ),
-      home: const MyHomePage(title: 'Flutter Demo Home Page'),
+      debugShowCheckedModeBanner: false,
+      title: 'Reservaulas | Mesa de ayuda',
+      theme: catppuccinTheme(catppuccin.latte),
+      home: PersistentAppBar(),
     );
   }
 }
 
-class MyHomePage extends StatefulWidget {
-  const MyHomePage({super.key, required this.title});
-
-  final String title;
+// Aquí es donde se indica la apariencia de la AppBar
+class PersistentAppBar extends StatefulWidget {
+  const PersistentAppBar({super.key});
 
   @override
-  State<MyHomePage> createState() => _MyHomePageState();
+  State<PersistentAppBar> createState() => _PersistentAppBarState();
 }
 
-class _MyHomePageState extends State<MyHomePage> {
-  int _counter = 0;
+class _PersistentAppBarState extends State<PersistentAppBar> {
+  bool sesionActiva = false;
 
-  void _incrementCounter() {
+  // TODO(AdrianoE-Dgz): Implementar stream de usuario para que se comparta la información a través de todos los widgets
+  late UsuarioController user;
+
+  @override
+  void initState() {
+    user = UsuarioController();
+    super.initState();
+  }
+
+  void sessionActive() {
     setState(() {
-      _counter++;
+      sesionActiva = true;
+    });
+  }
+
+  void sessionStop() {
+    setState(() {
+      sesionActiva = true;
     });
   }
 
@@ -42,46 +69,92 @@ class _MyHomePageState extends State<MyHomePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        // TRY THIS: Try changing the color here to a specific color (to
-        // Colors.amber, perhaps?) and trigger a hot reload to see the AppBar
-        // change color while the other colors stay the same.
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        // Here we take the value from the MyHomePage object that was created by
-        // the App.build method, and use it to set our appbar title.
-        title: Text(widget.title),
+        title: Text("Reservaulas"),
+        actions: [
+          // Si ha iniciado sesión
+          sesionActiva ? 
+          // Muestra icono de usuario
+          IconButton(
+            icon: Icon(Icons.account_circle),
+            onPressed: () => print("Soy ${user.input.toString()}"),
+          )
+          :
+          // Muestra opción para acceder
+          Row(
+            children: [
+              IconButton(
+                icon: Icon(Icons.login, color: catppuccin.latte.overlay2,),
+                onPressed: () {
+                  showDialog<void>(
+                      context: context,
+                      builder: (context) => AlertDialog(content: LoginPage(user: user, activar: sessionActive),)
+                  );
+                },
+              ),
+              IconButton(
+                icon: Icon(Icons.app_registration_outlined, color: catppuccin.latte.overlay2,),
+                onPressed: () {
+                  showDialog<void>(
+                    context: context,
+                    builder: (context) => AlertDialog(content: RegistroPage()),
+                  );
+                },
+              ),
+            ],
+          )
+        ],
       ),
-      body: Center(
-        // Center is a layout widget. It takes a single child and positions it
-        // in the middle of the parent.
-        child: Column(
-          // Column is also a layout widget. It takes a list of children and
-          // arranges them vertically. By default, it sizes itself to fit its
-          // children horizontally, and tries to be as tall as its parent.
-          //
-          // Column has various properties to control how it sizes itself and
-          // how it positions its children. Here we use mainAxisAlignment to
-          // center the children vertically; the main axis here is the vertical
-          // axis because Columns are vertical (the cross axis would be
-          // horizontal).
-          //
-          // TRY THIS: Invoke "debug painting" (choose the "Toggle Debug Paint"
-          // action in the IDE, or press "p" in the console), to see the
-          // wireframe for each widget.
-          mainAxisAlignment: .center,
-          children: [
-            const Text('You have pushed the button this many times:'),
-            Text(
-              '$_counter',
-              style: Theme.of(context).textTheme.headlineMedium,
-            ),
-          ],
-        ),
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _incrementCounter,
-        tooltip: 'Increment',
-        child: const Icon(Icons.add),
-      ),
+      body: NavigationWidget(user: user, activar: sessionActive, desactivar: sessionStop,),
     );
+  }
+}
+
+// Aquí es donde se configura la navegación de la página
+
+class NavigationWidget extends StatelessWidget {
+  final UsuarioController user;
+  final VoidCallback activar;
+  final VoidCallback desactivar;
+
+  const NavigationWidget({super.key, required this.user, required this.activar, required this.desactivar});
+
+  @override
+  Widget build(BuildContext context) {
+    return Navigator(
+      initialRoute: '/',
+      onGenerateRoute: (RouteSettings settings) {
+        Widget page;
+        switch (settings.name) {
+          case '/':
+            page = PantallaPrincipal();
+            break;
+          case '/listaregistros':
+            page = PantallaListaRegistros();
+            break;
+          /*case '/pedido':
+            page = PantallaNueva(gestor: gestor);
+            break;
+          */
+          case '/login':
+            page = LoginPage(user: user, activar: activar);
+            break;
+          default:
+            page = PantallaError();
+        }
+
+        return MaterialPageRoute(builder: (_) => page);
+      },
+      onUnknownRoute: (RouteSettings settings) => MaterialPageRoute(builder: (_) => PantallaError()),
+    );
+  }
+}
+
+// Esto en teoría debería permitir manejar lo que es el usuario a través de las páginas
+class UsuarioController {
+  final StreamController<Usuario> output = StreamController<Usuario>();
+  late Stream<Usuario> input;
+
+  UsuarioController() {
+    input = output.stream.asBroadcastStream();
   }
 }

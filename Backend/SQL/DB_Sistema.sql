@@ -32,9 +32,11 @@ CREATE TABLE `espacio` (
   `nombre` varchar(45) NOT NULL DEFAULT 'Sin nombre',
   `tipo` varchar(45) NOT NULL DEFAULT 'Sin tipo',
   `capacidad` int NOT NULL DEFAULT '0',
+  `longitud` double DEFAULT NULL,
+  `latitud` double DEFAULT NULL,
   PRIMARY KEY (`idEspacio`),
   UNIQUE KEY `codigo_UNIQUE` (`codigo`)
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB AUTO_INCREMENT=12 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -43,7 +45,7 @@ CREATE TABLE `espacio` (
 
 LOCK TABLES `espacio` WRITE;
 /*!40000 ALTER TABLE `espacio` DISABLE KEYS */;
-INSERT INTO `espacio` VALUES (1,'LAB-001','Laboratorio de computo A','Laboratorio',40);
+INSERT INTO `espacio` VALUES (1,'LABC-001','Laboratorio de computo A','Laboratorio de computo',40,21.91315,-102.316098),(2,'LABC-002','Laboratorio de computo B','Laboratorio de computo',50,21.913915,-102.316098),(3,'LABC-003','Laboratorio de computo C','Laboratorio de computo',54,21.913915,-102.316098),(4,'LABC-004','Laboratorio de Realidad Virtual D','Laboratorio de computo',10,21.913915,-102.316098),(5,'LABC-005','Laboratorio de computo E','Laboratorio de computo',54,21.913915,-102.316098),(6,'LABC-006','Laboratorio de computo MAC','Laboratorio de computo',30,21.913915,-102.316098),(7,'LABC-007','Laboratorio de computo 54-A','Laboratorio de computo',50,21.913663,-102.316326),(8,'LABC-008','Laboratorio de computo 54-B','Laboratorio de computo',50,21.913663,-102.316326),(9,'LABC-009','Laboratorio de computo 57','Laboratorio de computo',50,21.912447,-102.316302),(10,'LABC-010','Laboratorio de computo 203-A','Laboratorio de computo',36,21.910839,-102.316657),(11,'LABF-011','Laboratorio de Fisica 203-B','Laboratorio de fisica',24,21.910839,-102.316657);
 /*!40000 ALTER TABLE `espacio` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -122,4 +124,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-11-15 18:35:28
+-- Dump completed on 2026-11-30 12:00:02

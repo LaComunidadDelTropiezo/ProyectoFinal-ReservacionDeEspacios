@@ -4,12 +4,14 @@ const bcrypt = require('bcryptjs');
 const jwt = require("jsonwebtoken");
 const fetch = require("node-fetch");
 const crypto = require("crypto");
+const fs = require('fs');
 const { 
     findUserByEmail,
     findUserById,
     findUserByName,
-    //findUserByUsername,
     createUser,
+    updateImagen
+    //findUserByUsername,
     //updateAttempts,
     //saveResetToken
 } = require("../models/UserModel.js");
@@ -29,6 +31,7 @@ async function validarCaptcha(token){
 */
 // REGISTRO
 const register = async (req, res) => {
+  const regexEmail = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/;
   console.log("---------------- Registro ----------------")
   try {
     const {nombre, apellidos, email, password} = req.body;
@@ -39,7 +42,7 @@ const register = async (req, res) => {
       return res.status(400).json({ msg: "Todos los campos son obligatorios" });
     }
 
-    if (!email.endsWith("@gmail.com")) {
+    if (!regexEmail.test(email)) {
       return res.status(400).json({ msg: "Solo se permiten correos Gmail" })
     }
     
@@ -104,7 +107,9 @@ async function login(req, res){
       usuario: {
         // user: usuario.user,
         nombre: usuario.nombre,
+        apellidos: usuario.apellidos,
         email: usuario.email,
+        imagen: usuario.imagenPerfil,
         rol: usuario.rol
       }
     });
@@ -156,7 +161,8 @@ async function datosUsuario(req, res) {
       usuario: {
         nombre: usuario.nombre,
         apellidos: usuario.apellidos,
-        email: usuario.email
+        email: usuario.email,
+        imagenPerfil: usuario.imagenPerfil
       }
     });
 
@@ -166,11 +172,39 @@ async function datosUsuario(req, res) {
   }
 }
 
+const actualizarImagen = async (req, res) => {
+  console.log("** ENTRAR UPDATE **");
+  try { 
+    if(!req.file){
+      return res.status(400).json({ mensaje: 'No se recibió ninguna imagen' })
+    }
+
+    const { id } = req.user;
+
+    const nombreImagen = req.file.filename;
+    const idImagen = await updateImagen(nombreImagen, id);
+    res.status(201).json({
+      msg: "La imagen se guardo correctamente",
+      id: idImagen,
+      nombre: nombreImagen
+    });
+  } catch (error) { 
+    console.error('Error al guardar imagen:', error); 
+    if(req.file){
+      fs.unlink(req.file.path, (err) => {
+        if (err) console.error(err);
+      });
+    }
+    res.status(500).json({ mensaje: 'Error al guardar la imagen' }); 
+  } 
+}; 
+
 module.exports = {
     //validarCaptcha,
     register,
     login,
     esUsuario,
     esAdmin,
-    datosUsuario
+    datosUsuario,
+    actualizarImagen
 }
