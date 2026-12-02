@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:proyectofinal_reservaciondeespacios/widgets/map_widget.dart';
 //import '../model/incidencia.dart';
 //import '../services/gestor_incidencias.dart';
 //import 'pantalla_detalle.dart';
@@ -72,24 +73,6 @@ class _PantallaPrincipalState extends State<PantallaPrincipal> {
                     style: TextStyle(fontWeight: FontWeight.bold),
                   ),
                 ),
-
-                /*ElevatedButton(
-                  onPressed: () {
-                    Navigator.pushNamed(context, '/Menu');
-                  },
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF6DBE45),
-                    foregroundColor: const Color(0xFF20450D),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 30,
-                      vertical: 12,
-                    ),
-                  ),
-                  child: const Text(
-                    'Vea nuestro menu',
-                    style: TextStyle(fontWeight: FontWeight.bold),
-                  ),
-                ),*/
               ],
             ),
           ],

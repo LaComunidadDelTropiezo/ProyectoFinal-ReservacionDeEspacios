@@ -16,7 +16,7 @@ class MapScreen extends StatelessWidget {
     return FlutterMap(
       options: MapOptions(
           initialCenter: LatLng(latitud, longitud),
-          initialZoom: 16.0,
+          initialZoom: 18.0,
         ),
       children: [
         TileLayer(
@@ -34,8 +34,8 @@ class MapScreen extends StatelessWidget {
         MarkerLayer(
           markers: [
             Marker(
-              width: 80.0,
-              height: 80.0,
+              width: 10.0,
+              height: 10.0,
               point: LatLng(latitud, longitud), // Coordenadas del marcador
               child: GestureDetector(
                 onTap: () {
@@ -45,7 +45,7 @@ class MapScreen extends StatelessWidget {
                 child: Icon(
                   Icons.location_on, // Icono del marcador
                   color: Colors.teal, // Color del marcador
-                  size: 65.0, // Tamaño del marcador
+                  size: 20.0, // Tamaño del marcador
                 ),
               ),
             ),
