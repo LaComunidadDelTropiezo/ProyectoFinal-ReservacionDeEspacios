@@ -4,13 +4,17 @@ class Espacio {
   final String nombre;
   final String tipo;
   final int capacidad;
+  final double longitud;
+  final double latitud;
 
   Espacio({
     required this.id,
     required this.codigo,
     required this.nombre,
     required this.tipo,
-    required this.capacidad
+    required this.capacidad,
+    required this.longitud,
+    required this.latitud
   });
 
   // De Espacio a Mapa
@@ -19,7 +23,9 @@ class Espacio {
     'codigo': codigo,
     'nombre': nombre,
     'tipo': tipo,
-    'capacidad': capacidad
+    'capacidad': capacidad,
+    'longitud': longitud,
+    'latitud': latitud
   };
 
   // De Mapa a Espacio
@@ -29,7 +35,9 @@ class Espacio {
       codigo: data['codigo'] as String,
       nombre: data['nombre'] as String,
       tipo: data['tipo'] as String,
-      capacidad: data['capacidad'] as int
+      capacidad: data['capacidad'] as int,
+      longitud: double.parse(data['longitud'].toString()),
+      latitud: double.parse(data['latitud'].toString()),
     );
   }
 }
