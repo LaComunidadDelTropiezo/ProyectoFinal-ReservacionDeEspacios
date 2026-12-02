@@ -35,7 +35,7 @@ class Espacio {
       codigo: data['codigo']?.toString() ?? '',
       nombre: data['nombre']?.toString() ?? '',
       tipo: data['tipo']?.toString() ?? '',
-      capacidad: int.tryParse(data['cantidad'].toString()) ?? 0,
+      capacidad: int.tryParse(data['capacidad'].toString()) ?? 0,
       longitud: double.tryParse(data['longitud'].toString()) ?? 0,
       latitud: double.tryParse(data['latitud'].toString()) ?? 0,
     );
