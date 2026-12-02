@@ -7,6 +7,7 @@ import 'package:proyectofinal_reservaciondeespacios/theme.dart';
 import 'pages/pantalla_principal.dart';
 import 'pages/pantalla_inicio_sesion.dart';
 import 'pages/pagina_registro_usuario.dart';
+import 'pages/pantalla_perfil.dart';
 //import 'pages/pantalla_nueva.dart';
 //import 'pages/pantalla_detalle.dart';
 import 'pages/pantalla_404.dart';
@@ -135,6 +136,9 @@ class NavigationWidget extends StatelessWidget {
           */
           case '/login':
             page = LoginPage(user: user, activar: activar);
+            break;
+          case '/perfil':
+            page = UserPage(user: user);
             break;
           default:
             page = PantallaError();
