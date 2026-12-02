@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:catppuccin_flutter/catppuccin_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:proyectofinal_reservaciondeespacios/theme.dart';
+import '../API/user_calls.dart';
 
 // Paginas
 import 'pages/pantalla_principal.dart';
@@ -14,6 +15,9 @@ import 'pages/pantalla_404.dart';
 
 // Clases
 import 'models/users_model.dart';
+
+// URL
+const String url = "http://localhost:3000";
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -43,7 +47,10 @@ class PersistentAppBar extends StatefulWidget {
 }
 
 class _PersistentAppBarState extends State<PersistentAppBar> {
+  final UserCalls auth = UserCalls();
   bool sesionActiva = false;
+  String nombreUser = "";
+  String? image;
 
   // TODO(AdrianoE-Dgz): Implementar stream de usuario para que se comparta la información a través de todos los widgets
   late UsuarioController user;
@@ -54,10 +61,28 @@ class _PersistentAppBarState extends State<PersistentAppBar> {
     super.initState();
   }
 
-  void sessionActive() {
-    setState(() {
-      sesionActiva = true;
-    });
+  Future<void> checkLoggedIn() async {
+    final Usuario? exist = await auth.obtenerDatosUsuario();
+
+    if(exist != null){
+      user.output.add(exist);
+      sessionActive();
+    }
+  }
+
+  void sessionActive() async {
+    user.input.listen(
+      (data) => setState(() {
+        sesionActiva = true;
+        nombreUser = data.nombre;
+
+        if(data.imagen != '') {
+          image = "$url/images/${data.imagen}";
+        } else {
+          image = null;
+        }
+      }) 
+    );
   }
 
   void sessionStop() {
@@ -75,10 +100,21 @@ class _PersistentAppBarState extends State<PersistentAppBar> {
           // Si ha iniciado sesión
           sesionActiva ? 
           // Muestra icono de usuario
-          IconButton(
-            icon: Icon(Icons.account_circle),
-            onPressed: () => print("Soy ${user.input.toString()}"),
-          )
+          Row(children: [
+            GestureDetector(
+              child: image != null ?
+                CircleAvatar(
+                  backgroundImage: NetworkImage(image!),
+                )
+                :
+                CircleAvatar(
+                  backgroundColor: catppuccin.latte.maroon,
+                  child: Text(nombreUser.substring(0,1))
+                )
+              ,
+            ),
+            Text(nombreUser)
+          ],)
           :
           // Muestra opción para acceder
           Row(

@@ -6,6 +6,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 // Secure Storage está para guardar el JWT específicamente
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
+// URL global
+import 'package:proyectofinal_reservaciondeespacios/main.dart' show url;
+
 class AuthException implements Exception{
   final String mensaje;
   const AuthException(this.mensaje);
@@ -18,8 +21,7 @@ class UserCalls {
   final prefs = SharedPreferencesAsync();
   final secureStorage = const FlutterSecureStorage();
   
-  final clave = 'nexasoft_user_v1';
-  final String url = 'http://localhost:3000';
+  final clave = 'reservaulas_user_v1';
 
   Future<bool> registrarUsuario(String nombre, String apellidos, String email, String password) async {
     final res = await http.post(
@@ -83,7 +85,7 @@ class UserCalls {
     }
 
     final res = await http.get(
-      Uri.parse('$url/esUsuario'),
+      Uri.parse('$url/api/usuarios/esUsuario'),
       headers: {
         'Authorization': 'Bearer $token',
       },
@@ -102,7 +104,7 @@ class UserCalls {
     }
 
     final res = await http.get(
-      Uri.parse('$url/esAdmin'),
+      Uri.parse('$url/api/usuarios/esAdmin'),
       headers: {
         'Authorization': 'Bearer $token',
       },
@@ -114,14 +116,14 @@ class UserCalls {
     return false;
   }
 
-  Future<Map<String, dynamic>> obtenerDatosUsuario() async {
+  Future<Usuario?> obtenerDatosUsuario() async {
     final token = await secureStorage.read(key: 'jwt');
     if (token == null){
       throw Exception('No hay un token de sesion');
     }
 
     final res = await http.get(
-      Uri.parse('$url/datosUsuario'),
+      Uri.parse('$url/api/usuarios/datosUsuario'),
       headers: {
         'Authorization': 'Bearer $token',
       },
@@ -131,11 +133,17 @@ class UserCalls {
       final data = jsonDecode(res.body);
 
       await prefs.setString(clave, jsonEncode(data['usuario']));
-      return data['usuario'];
+      // Se atora aquí por alguna razon
+      final loggedUser = Usuario.fromJson(
+        data['usuario'] as Map<String, dynamic>
+      );
+
+      return loggedUser;
     }
     else{
-      final data = jsonDecode(res.body);
-      throw Exception(data['msg'] ?? 'Error al obtener usuario');
+      // final data = jsonDecode(res.body);
+      return null;
+      // throw Exception(data['msg'] ?? 'Error al obtener usuario');
     }
   }
 
@@ -155,14 +163,14 @@ class UserCalls {
       throw Exception('No hay un token de sesion');
     }
     
-    final request = http.MultipartRequest('POST', Uri.parse('$url/guardarImagen'));
+    final request = http.MultipartRequest('POST', Uri.parse('$url/api/usuarios/guardarImagen'));
     request.headers['Authorization'] = 'Bearer $token';
     request.files.add(await http.MultipartFile.fromPath('imagen', imagen.path));
     
     final res = await request.send();
     final response = await http.Response.fromStream(res);
     if(response.statusCode==201){
-      final data=jsonDecode(response.body);
+      final data = jsonDecode(response.body);
       return data;
     }
     else{

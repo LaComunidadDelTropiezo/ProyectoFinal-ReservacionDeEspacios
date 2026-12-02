@@ -1,4 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:file_picker/file_picker.dart';
+import 'package:proyectofinal_reservaciondeespacios/main.dart' show UsuarioController;
 import '../API/user_calls.dart';
 
 class UserPage extends StatefulWidget {
@@ -25,9 +27,22 @@ class _UserPageState extends State<UserPage> {
     super.dispose();
   }
 
+  void uploadNewImage() async {
+    // Pick a single file.
+    final PlatformFile? file = await FilePicker.pickFile(
+      type: FileType.image,
+      allowedExtensions: ['png', 'jpg', 'jpeg', 'webp'],
+    );
+    if (file != null) {
+      print('Picked ${file.name} (${await file.length()} bytes).');
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Container(
+      padding: EdgeInsets.all(18.0),
+      alignment: Alignment(0, 0),
       child: Center(
         child: Column(
           children: [
@@ -36,4 +51,5 @@ class _UserPageState extends State<UserPage> {
         )
       )
     );
+  }
 }
