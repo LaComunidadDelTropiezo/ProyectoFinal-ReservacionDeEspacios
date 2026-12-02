@@ -5,8 +5,8 @@ import 'package:proyectofinal_reservaciondeespacios/theme.dart';
 
 // Paginas
 import 'pages/pantalla_principal.dart';
-import 'pages/pantalla_inicio_sesion.dart';
-import 'pages/pagina_registro_usuario.dart';
+import 'pages/pantalla_lista_registros.dart';
+//import 'pages/pantalla_inicio_sesion.dart';
 //import 'pages/pantalla_nueva.dart';
 //import 'pages/pantalla_detalle.dart';
 import 'pages/pantalla_404.dart';
@@ -128,8 +128,10 @@ class NavigationWidget extends StatelessWidget {
           case '/':
             page = PantallaPrincipal();
             break;
-            /*
-          case '/pedido':
+          case '/listaregistros':
+            page = PantallaListaRegistros();
+            break;
+          /*case '/pedido':
             page = PantallaNueva(gestor: gestor);
             break;
           */
