@@ -1,7 +1,10 @@
 import 'package:material_ui/material_ui.dart';
+import '../API/user_calls.dart';
 
 class RegistroPage extends StatefulWidget {
-  const RegistroPage({super.key});
+  final UserCalls authService = UserCalls();
+
+  RegistroPage({super.key});
 
   @override
   State<RegistroPage> createState() => _RegistroPageState();
@@ -19,6 +22,11 @@ class _RegistroPageState extends State<RegistroPage> {
   bool _loading = false;
   String? _errorMessage;
 
+  void onRegister() {
+    dispose();
+    Navigator.of(context).pop();
+  }
+
   Future<void> _register() async {
     FocusScope.of(context).unfocus();
     if (!_formKey.currentState!.validate()) return;
@@ -27,6 +35,32 @@ class _RegistroPageState extends State<RegistroPage> {
       _loading = true;
       _errorMessage = null;
     });
+
+    try {
+      final registered = await widget.authService.registrarUsuario(
+        _nombreController.text,
+        _apellidoController.text,
+        _emailController.text,
+        _passwordController.text
+      );
+
+      print(registered);
+
+      if (!registered) return;
+      if (!mounted) return;
+
+      onRegister();
+    } on AuthException catch (error){
+      if (!mounted) return;
+      setState(() => _errorMessage = error.mensaje);
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _errorMessage = 'Error al registrar usuario';
+      });
+    } finally{
+      if (mounted) setState(() => _loading = false);
+    }
   }
 
   @override
@@ -41,14 +75,10 @@ class _RegistroPageState extends State<RegistroPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(24),
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 430),
+    return ConstrainedBox(
+          constraints: const BoxConstraints(minWidth: 430),
           child: Card(
             elevation: 5,
-            color: Colors.white,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(18),
             ),
@@ -92,11 +122,12 @@ class _RegistroPageState extends State<RegistroPage> {
                         return null;
                       },
                     ),
+                    const SizedBox(height: 10),
                     TextFormField(
                       controller: _apellidoController,
                       textInputAction: TextInputAction.next,
                       decoration: const InputDecoration(
-                        labelText: 'Nombre',
+                        labelText: 'Apellido',
                         prefixIcon: Icon(Icons.person_outline),
                         border: OutlineInputBorder(),
                       ),
@@ -107,6 +138,7 @@ class _RegistroPageState extends State<RegistroPage> {
                         return null;
                       },
                     ),
+                    const SizedBox(height: 10),
                     TextFormField(
                       controller: _emailController,
                       textInputAction: TextInputAction.next,
@@ -218,7 +250,7 @@ class _RegistroPageState extends State<RegistroPage> {
                                   color: Colors.white,
                                 ),
                               )
-                            : const Text('Iniciar Sesion'),
+                            : const Text('Registrarte'),
                       ),
                     ),
                   ],
@@ -226,8 +258,6 @@ class _RegistroPageState extends State<RegistroPage> {
               ),
             ),
           ),
-        ),
-      ),
     );
   }
 }

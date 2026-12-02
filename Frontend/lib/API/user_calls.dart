@@ -21,7 +21,7 @@ class UserCalls {
   final clave = 'nexasoft_user_v1';
   final String url = 'http://localhost:3000';
 
-  Future<void> registrarUsuario(String nombre, String apellidos, String email, String password) async {
+  Future<bool> registrarUsuario(String nombre, String apellidos, String email, String password) async {
     final res = await http.post(
       Uri.parse('$url/api/usuarios/register'),
       headers: {
@@ -36,11 +36,11 @@ class UserCalls {
     );
 
     if (res.statusCode == 201){
-      print('Usuario registrado correctamente');
+      return true;
     }
     else{
       final data = jsonDecode(res.body);
-      throw Exception(data['msg'] ?? 'Error al registrar usuario');
+      throw AuthException(data['msg'] ?? 'Error al registrar usuario');
     }
   }
 

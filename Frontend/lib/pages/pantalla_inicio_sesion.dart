@@ -31,6 +31,7 @@ class _LoginPageState extends State<LoginPage> {
     widget.user.output.add(loggedUser);
     widget.activar();
 
+    dispose();
     Navigator.of(context).pop();
   }
 

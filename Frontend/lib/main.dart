@@ -6,6 +6,7 @@ import 'package:proyectofinal_reservaciondeespacios/theme.dart';
 // Paginas
 import 'pages/pantalla_principal.dart';
 import 'pages/pantalla_inicio_sesion.dart';
+import 'pages/pagina_registro_usuario.dart';
 //import 'pages/pantalla_nueva.dart';
 //import 'pages/pantalla_detalle.dart';
 import 'pages/pantalla_404.dart';
@@ -56,10 +57,6 @@ class _PersistentAppBarState extends State<PersistentAppBar> {
     setState(() {
       sesionActiva = true;
     });
-
-    user.input.listen(
-      (data) => print(data)
-    );
   }
 
   void sessionStop() {
@@ -97,10 +94,9 @@ class _PersistentAppBarState extends State<PersistentAppBar> {
               IconButton(
                 icon: Icon(Icons.app_registration_outlined, color: catppuccin.latte.overlay2,),
                 onPressed: () {
-                  Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (context) => LoginPage(user: user, activar: sessionActive),
-                    ),
+                  showDialog<void>(
+                    context: context,
+                    builder: (context) => AlertDialog(content: RegistroPage()),
                   );
                 },
               ),
