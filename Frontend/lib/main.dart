@@ -47,12 +47,22 @@ class _PersistentAppBarState extends State<PersistentAppBar> {
   // TODO(AdrianoE-Dgz): Implementar stream de usuario para que se comparta la información a través de todos los widgets
   late UsuarioController user;
 
-  // TODO(AdrianoE-Dgz): Función para comprobar que los accesos del usuario sean correctos
-
   @override
   void initState() {
     user = UsuarioController();
     super.initState();
+  }
+
+  void sessionActive() {
+    setState(() {
+      sesionActiva = true;
+    });
+  }
+
+  void sessionStop() {
+    setState(() {
+      sesionActiva = true;
+    });
   }
 
   @override
@@ -60,30 +70,41 @@ class _PersistentAppBarState extends State<PersistentAppBar> {
     return Scaffold(
       appBar: AppBar(
         title: Text("Reservaulas"),
-        /*actions: [
+        actions: [
           // Si ha iniciado sesión
           sesionActiva ? 
           // Muestra icono de usuario
           IconButton(
             icon: Icon(Icons.account_circle),
-            onPressed: () {
-              // Navigate to a settings page
-              Navigator.of(context).push(
-                MaterialPageRoute(builder: (_) => SettingsPage()),
-              );
-            },
+            onPressed: () => print("Soy ${user.input.toString()}"),
           )
           :
           // Muestra opción para acceder
-          IconButton(
-            icon: Icon(Icons.login),
-            onPressed: () {
-              Navigator.of(context).pushNamed("/iniciosesion");
-            },
-          ),
-        ],*/
+          Row(
+            children: [
+              IconButton(
+                icon: Icon(Icons.login, color: catppuccin.latte.overlay2,),
+                onPressed: () {
+                  showDialog<void>(
+                      context: context,
+                      builder: (context) => AlertDialog(content: LoginPage(user: user, activar: sessionActive),)
+                  );
+                },
+              ),
+              IconButton(
+                icon: Icon(Icons.app_registration_outlined, color: catppuccin.latte.overlay2,),
+                onPressed: () {
+                  showDialog<void>(
+                    context: context,
+                    builder: (context) => AlertDialog(content: RegistroPage()),
+                  );
+                },
+              ),
+            ],
+          )
+        ],
       ),
-      body: NavigationWidget(user: user), // This handles screen transitions
+      body: NavigationWidget(user: user, activar: sessionActive, desactivar: sessionStop,),
     );
   }
 }
@@ -92,10 +113,10 @@ class _PersistentAppBarState extends State<PersistentAppBar> {
 
 class NavigationWidget extends StatelessWidget {
   final UsuarioController user;
+  final VoidCallback activar;
+  final VoidCallback desactivar;
 
-  const NavigationWidget({super.key, required this.user});
-
-  // TODO(AdrianoE-Dgz): Aquí se tendrá que asignar los gestores si es que tenemos uno global, si nó se pone uno ne las páginas que se ocupen
+  const NavigationWidget({super.key, required this.user, required this.activar, required this.desactivar});
 
   @override
   Widget build(BuildContext context) {
@@ -113,15 +134,17 @@ class NavigationWidget extends StatelessWidget {
           /*case '/pedido':
             page = PantallaNueva(gestor: gestor);
             break;
-          case '/iniciosesion':
-            page = LoginPage(user: user);
-            */
+          */
+          case '/login':
+            page = LoginPage(user: user, activar: activar);
+            break;
           default:
             page = PantallaError();
         }
 
         return MaterialPageRoute(builder: (_) => page);
       },
+      onUnknownRoute: (RouteSettings settings) => MaterialPageRoute(builder: (_) => PantallaError()),
     );
   }
 }

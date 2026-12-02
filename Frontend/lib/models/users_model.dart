@@ -30,12 +30,18 @@ class Usuario {
 
   // De Mapa a Usuario
   factory Usuario.fromJson(Map<String, dynamic> data) {
+    print("Transformar a JSON $data");
     return Usuario(
-      nombre: data['nombre'] as String,
-      apellidos: data['apellidos'] ? data['apellidos'] as String : "",
-      email: data['email'] as String,
-      imagen: data['imagen'] ? data['imagen'] as String : "",
-      rol: data['rol'] as String
+      nombre: data['nombre']?.toString() ?? '',
+      apellidos: data['apellidos']?.toString() ?? '',
+      email: data['email']?.toString() ?? '',
+      imagen: data['imagen']?.toString() ?? '',
+      rol: data['rol']?.toString() ?? ''
     );
+  }
+
+  @override
+  String toString() {
+    return "$nombre, $apellidos, $email";
   }
 }
