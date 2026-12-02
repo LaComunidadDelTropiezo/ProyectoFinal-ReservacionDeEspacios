@@ -1,22 +1,25 @@
+import 'dart:convert';
 import 'package:http/http.dart' as http;
 import '../models/space_model.dart';
-
-String _url = 'https://your-site.com/endpoint';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 class SpaceCalls {
+  final secureStorage = const FlutterSecureStorage();
+  String _url = 'https://your-site.com/endpoint';
   List<Espacio> espacios = [];
 
   // Llamada para obtener lista de todos los espacios
-  Future<void> obtenerEspacios() async {
-    final res = await http.get(
-      Uri.parse('$_url/dirección de get espacios'),
-      headers: {
-        "Authorization": "Bearer ${user.jwt}"
-      }
-    );
+  Future<List<Espacio>> obtenerEspacios() async {
+    final res = await http.get(Uri.parse('$_url/getEspacios'));
 
     if(res.statusCode == 200){
-      // acciones para asignar la información a espacios
+      final data = jsonDecode(res.body);
+      espacios = (data as List).map((e) => Espacio.fromJson(e)).toList();
+      return espacios;
+    }
+    else{
+      final data = jsonDecode(res.body);
+      throw Exception(data['mensaje'] ?? 'Error al obtener espacios');
     }
   }
 
@@ -31,5 +34,102 @@ class SpaceCalls {
     }
 
     return encontrados;
+  }
+
+  Future<Espacio> obtenerEspacioPorId(int id) async {
+    final res = await http.get(Uri.parse('$_url/getEspacioById/$id'));
+    if(res.statusCode == 200){
+      final data = jsonDecode(res.body);
+      return Espacio.fromJson(data);
+    }
+    else{
+      final data = jsonDecode(res.body);
+      throw Exception(data['mensaje'] ?? 'Error al obtener espacio');
+    }
+  }
+
+  Future<Espacio> obtenerEspacioPorCodigo(String codigo) async {
+    final res = await http.get(Uri.parse('$_url/getEspacioByCodigo/${Uri.encodeComponent(codigo)}'));
+    if(res.statusCode == 200){
+      final data = jsonDecode(res.body);
+      return Espacio.fromJson(data);
+    }
+    else{
+      final data = jsonDecode(res.body);
+      throw Exception(data['mensaje'] ?? 'Error al obtener espacio');
+    }
+  }
+
+  Future<Espacio> obtenerEspacioPorNombre(String nombre) async {
+    final res = await http.get(Uri.parse('$_url/getEspacioByName/${Uri.encodeComponent(nombre)}'));
+    if(res.statusCode == 200){
+      final data = jsonDecode(res.body);
+      return Espacio.fromJson(data);
+    }
+    else{
+      final data = jsonDecode(res.body);
+      throw Exception(data['mensaje'] ?? 'Error al obtener espacio');
+    }
+  }
+
+  Future<List<Espacio>> obtenerEspacioPorTipo(String tipo) async {
+    final res = await http.get(Uri.parse('$_url/getEspaciosByTipo/${Uri.encodeComponent(tipo)}'));
+    if(res.statusCode == 200){
+      final data = jsonDecode(res.body);
+      return (data as List).map((e) => Espacio.fromJson(e)).toList();
+    }
+    else{
+      final data = jsonDecode(res.body);
+      throw Exception(data['mensaje'] ?? 'Error al obtener espacio');
+    }
+  }
+
+  Future<bool> actualizarEspacio(int id, String codigo, String nombre, String tipo, int capacidad) async {
+    final token = await secureStorage.read(key: 'jwt');
+    if (token == null){
+      throw Exception('No hay una sesión iniciada');
+    }
+    final res = await http.put(
+      Uri.parse('$_url/actualizarEspacio/$id'),
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+      body: jsonEncode({
+        'codigo': codigo,
+        'nombre': nombre,
+        'tipo': tipo,
+        'capacidad': capacidad
+      })
+    );
+
+    if(res.statusCode == 200){
+      return true;
+    }
+    else{
+      final data = jsonDecode(res.body);
+      throw Exception(data['mensaje'] ?? 'Error al actualizar el espacio');
+    }
+  }
+
+  Future<bool> eliminarEspacio(int id) async {
+    final token = await secureStorage.read(key: 'jwt');
+    if (token == null){
+      throw Exception('No hay una sesión iniciada');
+    }
+    final res = await http.delete(
+      Uri.parse('$_url/borrarEspacio/$id'),
+      headers: {
+        'Authorization': 'Bearer $token',
+      }
+    );
+
+    if(res.statusCode == 200){
+      return true;
+    }
+    else{
+      final data = jsonDecode(res.body);
+      throw Exception(data['mensaje'] ?? 'Error al borrar el espacio');
+    }
   }
 }
