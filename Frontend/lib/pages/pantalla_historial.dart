@@ -22,6 +22,8 @@ class _PantallaHistorialState extends State<PantallaHistorial> {
   String? _errorMessage;
 
   late List<Prestamo> historial;
+  late List<Usuario> histUsuarios;
+  late List<Espacio> histEspacio;
 
   void comprobarAcceso() async {
     bool acceso = false;
@@ -56,6 +58,11 @@ class _PantallaHistorialState extends State<PantallaHistorial> {
         historial = histCall.where((p) => p.estado == EstadoPrestamo.finalizado || p.estado == EstadoPrestamo.cancelado).toList();
          _errorMessage = null;
       });
+
+      for(Prestamo data in historial){
+        histUsuarios.add(await obtenerUsuario(data.usuarioId));
+        histEspacio.add(await obtenerEspacio(data.espacioId));
+      }
     } catch (e) {
       setState(() {
         _errorMessage = "Problema al cargar prestamos.";
@@ -67,7 +74,7 @@ class _PantallaHistorialState extends State<PantallaHistorial> {
     });
   }
 
-  Espacio obtenerEspacio(int id) async {
+  Future<Espacio> obtenerEspacio(int id) async {
 
   }
 
@@ -116,10 +123,10 @@ class _PantallaHistorialState extends State<PantallaHistorial> {
           
             ListView.builder(
               itemCount: historial.length,
-              itemBuilder: (context, index) async {
+              itemBuilder: (context, index) {
                 final prestamo = historial[index];
-                final sede = obtenerEspacio(prestamo.espacioId);
-                final user = await obtenerUsuario(prestamo.usuarioId);
+                final sede = histEspacio[index];
+                final user = histUsuarios[index];
 
               }
             ),
