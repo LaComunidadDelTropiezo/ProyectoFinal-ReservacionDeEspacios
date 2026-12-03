@@ -98,7 +98,6 @@ class Prestamo {
       espacioId: data['Espacio_idEspacio'] as int,
       usuarioId: data['Usuarios_idUsuarios'] as int
       //participantes: data['participantes'] as int,
-      //estado: data['estado'] as EstadoPrestamo
     );
   }
 }

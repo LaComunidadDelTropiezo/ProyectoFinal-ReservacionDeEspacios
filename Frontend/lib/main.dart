@@ -1,15 +1,14 @@
 import 'dart:async';
 import 'package:catppuccin_flutter/catppuccin_flutter.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:proyectofinal_reservaciondeespacios/pages/pagina_registro_usuario.dart';
-import 'package:proyectofinal_reservaciondeespacios/pages/pantalla_inicio_sesion.dart';
 import 'package:proyectofinal_reservaciondeespacios/theme.dart';
 
 // Paginas
 import 'pages/pantalla_principal.dart';
 import 'pages/pantalla_lista_registros.dart';
 import 'pages/pantalla_nueva.dart';
-//import 'pages/pantalla_inicio_sesion.dart';
+import 'pages/pagina_registro_usuario.dart';
+import 'pages/pantalla_inicio_sesion.dart';
 //import 'pages/pantalla_detalle.dart';
 import 'pages/pantalla_404.dart';
 
