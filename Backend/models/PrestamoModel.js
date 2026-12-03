@@ -13,6 +13,19 @@ async function findPrestamoById(idPrestamo){
     }
 };
 
+async function findPrestamoByHourAndDate(fechaInicio, fechaFin, horarioInicio, horarioFin){
+    try {
+        const [rows] = await connection.query(
+            "SELECT * FROM prestamo WHERE fechaInicio >= ? AND fechaFin <= ? AND horarioInicio >= ? AND horarioFin <= ?",
+            [fechaInicio, fechaFin, horarioInicio, horarioFin]
+        )
+        return rows[0];
+    } catch (error) {
+        console.error("Error al conectarse con al base de datos", error);
+        return null;
+    }
+}
+
 async function findPrestamoByCodigo(codigo){
     try{
         const [rows] = await connection.query(
@@ -75,6 +88,7 @@ module.exports = {
     findPrestamoById,
     findPrestamoByCodigo,
     findPrestamoByIdUser,
+    findPrestamoByHourAndDate,
     getAllPrestamos,
     insertPrestamo,
     updatePrestamo,
