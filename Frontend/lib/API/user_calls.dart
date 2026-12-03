@@ -49,6 +49,8 @@ class UserCalls {
   }
 
   Future<Usuario> iniciarSesion(String user, String password) async {
+    // print("Accede a inicio sesión");
+    
     final res = await http.post(
       Uri.parse('$url/api/usuarios/login'),
       headers: {
@@ -61,6 +63,7 @@ class UserCalls {
     );
 
     if (res.statusCode == 200){
+      // print("Accede a Res Status");
       final data = jsonDecode(res.body);
 
       await secureStorage.write(key: 'jwt', value: data['token']);
@@ -71,6 +74,7 @@ class UserCalls {
         data['usuario'] as Map<String, dynamic>
       );
 
+      // print(loggedUser);
 
       return loggedUser;
     }
@@ -197,7 +201,7 @@ class UserCalls {
     try{
       imageBytes = await imagen.xFile.readAsBytes();
     } catch (e) {
-      print("ERROR AL OBTENER BYTES");
+      // print("ERROR AL OBTENER BYTES");
       throw Exception("ERROR AL OBTENER BYTES");
     }
 

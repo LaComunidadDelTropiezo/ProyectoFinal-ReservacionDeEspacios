@@ -65,17 +65,17 @@ class _UserPageState extends State<UserPage> {
     if (file != null) {
       String nombre = await widget.authService.actualizarImagen(file);
 
-      print("NOMBRE ES: $nombre");
+      // print("NOMBRE ES: $nombre");
 
       if (nombre != ''){
-        print(nombre);
+        // print(nombre);
         setState(() {
           userData!.actualizarImagen(nombre);
           imageURL ="$url/images/${userData!.imagen}";
         });
         widget.user.output.add(userData!);
       } else {
-        print("Error al subir imagen");
+        // print("Error al subir imagen");
       }
       
     }

@@ -71,14 +71,14 @@ class PrestamoHistorial extends StatelessWidget {
                       RichText(text: TextSpan(
                         children: [
                           TextSpan(text: 'Fecha: ', style: TextStyle(fontWeight: FontWeight.bold)),
-                          TextSpan(text: '$fechaInicio  ·  $fechaFin')
+                          TextSpan(text: '${prestamo.fechaInicio}  ·  ${prestamo.fechaFin}')
                         ]
                       )),
                       const SizedBox(height: 6),
                       RichText(text: TextSpan(
                         children: [
                           TextSpan(text: 'Horario: ', style: TextStyle(fontWeight: FontWeight.bold)),
-                          TextSpan(text: '$horarioInicio  ·  $horarioFin')
+                          TextSpan(text: '${prestamo.horarioInicio}  ·  ${prestamo.horarioFin}')
                         ]
                       )),
                     ],
