@@ -8,6 +8,9 @@ import '../API/user_calls.dart';
 
 // Paginas
 import 'pages/pantalla_principal.dart';
+import 'pages/pantalla_inicio_sesion.dart';
+import 'pages/pagina_registro_usuario.dart';
+import 'pages/pantalla_perfil.dart';
 import 'pages/pantalla_lista_registros.dart';
 import 'pages/pantalla_nueva.dart';
 import 'pages/pantalla_perfil.dart';
@@ -52,7 +55,6 @@ class _PersistentAppBarState extends State<PersistentAppBar> {
   String nombreUser = "";
   String? image;
 
-  // TODO(AdrianoE-Dgz): Implementar stream de usuario para que se comparta la información a través de todos los widgets
   late UsuarioController user;
 
   @override

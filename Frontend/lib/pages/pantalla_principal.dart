@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:proyectofinal_reservaciondeespacios/widgets/map_widget.dart';
 //import '../model/incidencia.dart';
 //import '../services/gestor_incidencias.dart';
 //import 'pantalla_detalle.dart';
