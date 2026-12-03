@@ -3,7 +3,7 @@ const router = express.Router();
 const{
     getHistorial,
     getHistorialById
-} = require("../Controllers/Historial.Controller.js");
+} = require("../controllers/Historial.Controller.js");
 
 const { verifyToken, isAdmin } = require("../middleware/middleware.js");
 

@@ -25,18 +25,11 @@ class Espacio {
   // De Mapa a Espacio
   factory Espacio.fromJson(Map<String, dynamic> data) {
     return Espacio(
-<<<<<<< HEAD
-      id: int.parse(data['id'].toString()),
-      nombre: data['nombre']?.toString() ?? '',
-      tipo: data['tipo']?.toString() ?? '',
-      capacidad: int.parse(data['capacidad'].toString())
-=======
       idEspacio: data['idEspacio'] as int,
       codigo: data['codigo'] as String,
       nombre: data['nombre'] as String,
       tipo: data['tipo'] as String,
       capacidad: data['capacidad'] as int
->>>>>>> 2aecf9edcd8a1cca54711ab769ca563583907147
     );
   }
 }

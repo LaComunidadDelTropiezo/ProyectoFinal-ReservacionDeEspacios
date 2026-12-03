@@ -3,7 +3,7 @@ const HistorialModel = require("../models/HistorialModel.js");
 
 const getHistorial = async (req, res) => {
     try {
-            const historial = await HistorialModel.getAllHistorial;
+            const historial = await HistorialModel.getAllHistorial();
             res.json(historial);
         } catch (error) {
             console.error('Error al obtener historial:', error);

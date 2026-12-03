@@ -42,7 +42,7 @@ async function findHistorialByPrestamo(idPrestamo) {
         "SELECT * FROM historial WHERE prestamo_idPrestamo = ?",
         [idPrestamo]
         );
-        return rows[0];
+        return rows;
     }catch (error) {
         console.error("Error al conectarse con al base de datos", error);
         return null;
