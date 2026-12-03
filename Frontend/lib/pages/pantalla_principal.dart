@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 //import '../model/incidencia.dart';
 //import '../services/gestor_incidencias.dart';
 //import 'pantalla_detalle.dart';
-//import 'pantalla_nueva.dart';
+import 'pantalla_nueva.dart';
 
 class PantallaPrincipal extends StatefulWidget {
   const PantallaPrincipal({super.key});
@@ -73,6 +73,26 @@ class _PantallaPrincipalState extends State<PantallaPrincipal> {
                   ),
                 ),
 
+                ElevatedButton(
+                  onPressed: () {
+                    Navigator.pushNamed(
+                      context,
+                      '/solicitarprestamo',
+                    );
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color(0xFF6DBE45),
+                    foregroundColor: const Color(0xFF20450D),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 30,
+                      vertical: 12,
+                    ),
+                  ),
+                  child: const Text(
+                    'Solicitar préstamo de espacio',
+                    style: TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                ),
                 /*ElevatedButton(
                   onPressed: () {
                     Navigator.pushNamed(context, '/Menu');
