@@ -176,6 +176,7 @@ class UserCalls {
     else{
       final data = jsonDecode(res.body);
       throw Exception(data['msg'] ?? 'Error al obtener usuario');
+      // return null;
     }
   }
 

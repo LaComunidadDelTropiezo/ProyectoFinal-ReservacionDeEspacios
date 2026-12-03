@@ -62,19 +62,19 @@ async function getAllPrestamos() {
     }
 }
 
-async function insertPrestamo(codigo, estado, fechaInicio, fechaFin, horarioInicio, horarioFin, Espacio_idEspacio, Usuarios_idUsuarios) {
+async function insertPrestamo(codigo, estado, fechaInicio, fechaFin, horarioInicio, horarioFin, Espacio_idEspacio, Usuarios_idUsuarios, cantidad_personas) {
     const [result] = await connection.query(
-        'INSERT INTO prestamo (codigo, estado, fechaInicio, fechaFin, horarioInicio, horarioFin, Espacio_idEspacio, Usuarios_idUsuarios) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
-        [codigo, estado, fechaInicio, fechaFin, horarioInicio, horarioFin, Espacio_idEspacio, Usuarios_idUsuarios]
+        'INSERT INTO prestamo (codigo, estado, fechaInicio, fechaFin, horarioInicio, horarioFin, Espacio_idEspacio, Usuarios_idUsuarios, cantidad_personas) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
+        [codigo, estado, fechaInicio, fechaFin, horarioInicio, horarioFin, Espacio_idEspacio, Usuarios_idUsuarios, cantidad_personas]
     );
     console.log(result);
     return result.insertId;
 }
 
-async function updatePrestamo(codigo, estado, fechaInicio, fechaFin, horarioInicio, horarioFin, Espacio_idEspacio, Usuarios_idUsuarios, idPrestamo) {
+async function updatePrestamo(codigo, estado, fechaInicio, fechaFin, horarioInicio, horarioFin, Espacio_idEspacio, Usuarios_idUsuarios, cantidad_personas, idPrestamo) {
     const [result] = await connection.query(
-        'UPDATE prestamo SET codigo = ?, estado = ?, fechaInicio = ?, fechaFin = ?, horarioInicio = ?, horarioFin = ?, Espacio_idEspacio = ?, Usuarios_idUsuarios = ? WHERE idPrestamo = ?',
-        [codigo, estado, fechaInicio, fechaFin, horarioInicio, horarioFin, Espacio_idEspacio, Usuarios_idUsuarios, idPrestamo]
+        'UPDATE prestamo SET codigo = ?, estado = ?, fechaInicio = ?, fechaFin = ?, horarioInicio = ?, horarioFin = ?, Espacio_idEspacio = ?, Usuarios_idUsuarios = ?, cantidad_personas = ? WHERE idPrestamo = ?',
+        [codigo, estado, fechaInicio, fechaFin, horarioInicio, horarioFin, Espacio_idEspacio, Usuarios_idUsuarios, cantidad_personas, idPrestamo]
     );
     return result.affectedRows;
 }

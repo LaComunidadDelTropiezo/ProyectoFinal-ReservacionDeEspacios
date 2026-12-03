@@ -7,13 +7,11 @@ import '../API/user_calls.dart';
 
 // Paginas
 import 'pages/pantalla_principal.dart';
-import 'pages/pantalla_lista_registros.dart';
-import 'pages/pantalla_nueva.dart';
 import 'pages/pantalla_inicio_sesion.dart';
 import 'pages/pagina_registro_usuario.dart';
 import 'pages/pantalla_perfil.dart';
-//import 'pages/pantalla_nueva.dart';
-//import 'pages/pantalla_detalle.dart';
+import 'pages/pantalla_lista_registros.dart';
+import 'pages/pantalla_nueva.dart';
 import 'pages/pantalla_404.dart';
 
 // Clases

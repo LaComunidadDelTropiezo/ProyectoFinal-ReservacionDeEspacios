@@ -4,18 +4,18 @@ const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const fetch = require("node-fetch");
 const crypto = require("crypto");
-const fs = require("fs");
-const {
-  findUserByEmail,
-  findUserById,
-  findUserByFirstName,
-  findUserByFullName,
-  findUserByLastName,
-  createUser,
-  updateImagen,
-  //findUserByUsername,
-  //updateAttempts,
-  //saveResetToken
+const fs = require('fs');
+const { 
+    findUserByEmail,
+    findUserById,
+    findUserByFirstName,
+    findUserByFullName,
+    findUserByLastName,
+    createUser,
+    updateImagen
+    //findUserByUsername,
+    //updateAttempts,
+    //saveResetToken
 } = require("../models/UserModel.js");
 
 /*
