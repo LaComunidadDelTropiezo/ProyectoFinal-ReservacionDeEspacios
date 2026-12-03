@@ -1,20 +1,29 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:http/http.dart' as http;
+import 'package:proyectofinal_reservaciondeespacios/models/users_model.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 // Secure Storage está para guardar el JWT específicamente
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+
+class AuthException implements Exception{
+  final String mensaje;
+  const AuthException(this.mensaje);
+
+  @override
+  String toString() => mensaje;
+}
 
 class UserCalls {
   final prefs = SharedPreferencesAsync();
   final secureStorage = const FlutterSecureStorage();
   
   final clave = 'nexasoft_user_v1';
-  final String url = 'https://your-site.com/endpoint';
+  final String url = 'http://localhost:3000';
 
-  Future<void> registrarUsuario(String nombre, String apellidos, String email, String password) async {
+  Future<bool> registrarUsuario(String nombre, String apellidos, String email, String password) async {
     final res = await http.post(
-      Uri.parse('$url/register'),
+      Uri.parse('$url/api/usuarios/register'),
       headers: {
         'Content-Type': 'application/json',
       },
@@ -27,17 +36,17 @@ class UserCalls {
     );
 
     if (res.statusCode == 201){
-      print('Usuario registrado correctamente');
+      return true;
     }
     else{
       final data = jsonDecode(res.body);
-      throw Exception(data['msg'] ?? 'Error al registrar usuario');
+      throw AuthException(data['msg'] ?? 'Error al registrar usuario');
     }
   }
 
-  Future<void> iniciarSesion(String user, String password) async {
+  Future<Usuario> iniciarSesion(String user, String password) async {
     final res = await http.post(
-      Uri.parse('$url/login'),
+      Uri.parse('$url/api/usuarios/login'),
       headers: {
         'Content-Type': 'application/json',
       },
@@ -52,10 +61,18 @@ class UserCalls {
 
       await secureStorage.write(key: 'jwt', value: data['token']);
       await prefs.setString(clave, jsonEncode(data['usuario']));
+
+      // Se atora aquí por alguna razon
+      final loggedUser = Usuario.fromJson(
+        data['usuario'] as Map<String, dynamic>
+      );
+
+
+      return loggedUser;
     }
-    else{
+    else {
       final data = jsonDecode(res.body);
-      throw Exception(data['msg'] ?? 'Error al iniciar sesion');
+      throw AuthException(data['msg'] ?? 'Error al iniciar sesion');
     }
   }
 
