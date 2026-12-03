@@ -7,13 +7,15 @@
 */
 
 class Usuario {
+  final int id;
   final String nombre;
   final String apellidos;
   final String email;
-  final String imagen;
+  late String imagen;
   final String rol;
 
   Usuario({
+    required this.id,
     required this.nombre,
     required this.apellidos,
     required this.email,
@@ -21,21 +23,26 @@ class Usuario {
     required this.rol,
   });
 
+  Set<String> actualizarImagen(String nombre) => {
+    imagen = nombre
+  };
+
   // De Usuario a Mapa
   Map<String, dynamic> toJson() => {
     'nombre': nombre,
-    'imagen': imagen,
+    'imagenPerfil': imagen,
     'rol': rol,
   };
 
   // De Mapa a Usuario
   factory Usuario.fromJson(Map<String, dynamic> data) {
-    print("Transformar a JSON $data");
+    // print("Transformar a JSON $data");
     return Usuario(
+      id: int.tryParse(data['id'].toString()) ?? 0,
       nombre: data['nombre']?.toString() ?? '',
       apellidos: data['apellidos']?.toString() ?? '',
       email: data['email']?.toString() ?? '',
-      imagen: data['imagen']?.toString() ?? '',
+      imagen: (data['imagenPerfil'] ?? data['imagen'])?.toString() ?? '',
       rol: data['rol']?.toString() ?? ''
     );
   }

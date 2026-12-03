@@ -176,6 +176,7 @@ class _PantallaNuevaState extends State<PantallaNueva>{
         horarioFin: horaTexto(horaFin),
         espacioId: espacioSeleccionado!.id,
         usuarioId: 0,
+        participantes: 0
       );
 
       await loanCalls.guardarPrestamo(prestamo);
@@ -257,9 +258,23 @@ class _PantallaNuevaState extends State<PantallaNueva>{
           child: ListView(
             padding: const EdgeInsets.all(20),
             children: [
-              const Text(
-                'Solicitar préstamo de un espacio',
-                style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+              Row(
+                children: [
+                  IconButton(
+                    tooltip: 'Volver a la pantalla principal',
+                    onPressed: () {
+                      Navigator.of(context).maybePop();
+                    },
+                    icon: const Icon(Icons.arrow_back),
+                  ),
+                  const SizedBox(width: 8),
+                  const Expanded(
+                    child: Text(
+                      'Solicitar préstamo de un espacio',
+                      style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+                    ),
+                  ),
+                ],
               ),
               const SizedBox(height: 8),
               const Text(
@@ -287,7 +302,7 @@ class _PantallaNuevaState extends State<PantallaNueva>{
                 )
               else
                 DropdownButtonFormField<Espacio>(
-                  value: espacioSeleccionado,
+                  initialValue: espacioSeleccionado,
                   isExpanded: true,
                   decoration: const InputDecoration(
                     labelText: 'Espacio solicitado',

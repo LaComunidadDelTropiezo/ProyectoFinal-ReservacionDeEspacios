@@ -3,9 +3,11 @@ import 'package:http/http.dart' as http;
 import '../models/loan_model.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
+// URL global
+import 'package:proyectofinal_reservaciondeespacios/main.dart' show url;
+
 class LoanCalls {
   final secureStorage = const FlutterSecureStorage();
-  String url = 'http://localhost:3000';
 
   Future<List<Prestamo>> obtenerPrestamos() async {
     final token = await secureStorage.read(key: 'jwt');

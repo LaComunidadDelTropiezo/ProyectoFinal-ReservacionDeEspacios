@@ -1,17 +1,33 @@
 import 'package:material_ui/material_ui.dart';
-//import '../model/incidencia.dart';
-//import '../services/gestor_incidencias.dart';
-//import 'pantalla_detalle.dart';
+import 'package:proyectofinal_reservaciondeespacios/API/user_calls.dart';
 import 'pantalla_nueva.dart';
 
 class PantallaPrincipal extends StatefulWidget {
-  const PantallaPrincipal({super.key});
+  final UserCalls auth = UserCalls();
+
+  PantallaPrincipal({super.key});
 
   @override
   State<PantallaPrincipal> createState() => _PantallaPrincipalState();
 }
 
 class _PantallaPrincipalState extends State<PantallaPrincipal> {
+  bool esAdmin = false;
+
+  @override
+  void initState() {
+    checkAdmin();
+    super.initState();
+  }
+
+  void checkAdmin() async {
+    bool check = await widget.auth.esAdmin();
+
+    setState(() {
+      esAdmin = check;
+    });
+  }
+  
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -19,7 +35,7 @@ class _PantallaPrincipalState extends State<PantallaPrincipal> {
       height: double.infinity,
       decoration: const BoxDecoration(
         image: DecorationImage(
-          image: AssetImage(''),
+          image: AssetImage('assets/fondo.jpg'),
           fit: BoxFit.cover,
         ),
       ),
@@ -39,10 +55,42 @@ class _PantallaPrincipalState extends State<PantallaPrincipal> {
           mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Image.asset(
-              '',
-              width: 700,
-              fit: BoxFit.contain,
+            Stack(
+              alignment: Alignment.center,
+              children: [
+                // Contorno negro
+                Icon(
+                  Icons.location_city_rounded,
+                  size: 200,
+                  color: Colors.black,
+                ),
+                // Icono principal
+                Icon(
+                  Icons.location_city_rounded,
+                  size: 190,
+                  color: Colors.blue,
+                ),
+              ],
+            ),
+            
+            Stack(
+              alignment: Alignment.center,
+              children: [
+                Container(
+                  width: 500,
+                  height: 50,
+                  color: Colors.blue,
+                ),
+                Text(
+                  'RESERVAULAS',
+                  style: TextStyle(
+                    fontSize: 50,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.black
+                  ),
+                ),
+                
+              ],
             ),
 
             const SizedBox(height: 30),
@@ -93,6 +141,30 @@ class _PantallaPrincipalState extends State<PantallaPrincipal> {
                     style: TextStyle(fontWeight: FontWeight.bold),
                   ),
                 ),
+
+                esAdmin ?
+                ElevatedButton(
+                  onPressed: () {
+                    Navigator.pushNamed(
+                      context,
+                      '/historial',
+                    );
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Theme.of(context).colorScheme.onPrimary,
+                    foregroundColor: Theme.of(context).colorScheme.primary,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 30,
+                      vertical: 12,
+                    ),
+                  ),
+                  child: const Text(
+                    'Ver historial',
+                    style: TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                )
+                :
+                SizedBox()
                 /*ElevatedButton(
                   onPressed: () {
                     Navigator.pushNamed(context, '/Menu');
