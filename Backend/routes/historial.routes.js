@@ -8,4 +8,6 @@ const{
 const { verifyToken, isAdmin } = require("../middleware/middleware.js");
 
 router.get("/obtenerHistorial", verifyToken, isAdmin, getHistorial);
-router.get("/obtenerHistorialId:/:id", verifyToken, isAdmin, getHistorialById);
+router.get("/obtenerHistorialId/:id", verifyToken, isAdmin, getHistorialById);
+
+module.exports = router;
