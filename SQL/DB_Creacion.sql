@@ -1,6 +1,8 @@
+CREATE DATABASE  IF NOT EXISTS `db_sistemareservaciondeespacios` /*!40100 DEFAULT CHARACTER SET utf8mb3 */ /*!80016 DEFAULT ENCRYPTION='N' */;
+USE `db_sistemareservaciondeespacios`;
 -- MySQL dump 10.13  Distrib 8.0.46, for Win64 (x86_64)
 --
--- Host: 127.0.0.1    Database: db_sistemareservaciondeespacios
+-- Host: localhost    Database: db_sistemareservaciondeespacios
 -- ------------------------------------------------------
 -- Server version	8.0.46
 
@@ -18,10 +20,7 @@
 --
 -- Table structure for table `espacio`
 --
-
-CREATE DATABASE IF NOT EXISTS db_sistemareservaciondeespacios
-  DEFAULT CHARACTER SET utf8mb4;
-USE db_sistemareservaciondeespacios;
+SET FOREIGN_KEY_CHECKS = 0;
 
 DROP TABLE IF EXISTS `espacio`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -32,24 +31,29 @@ CREATE TABLE `espacio` (
   `nombre` varchar(45) NOT NULL DEFAULT 'Sin nombre',
   `tipo` varchar(45) NOT NULL DEFAULT 'Sin tipo',
   `capacidad` int NOT NULL DEFAULT '0',
+  `longitud` double DEFAULT NULL,
+  `latitud` double DEFAULT NULL,
   PRIMARY KEY (`idEspacio`),
   UNIQUE KEY `codigo_UNIQUE` (`codigo`)
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB AUTO_INCREMENT=41 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
---
--- Dumping data for table `espacio`
---
 
-LOCK TABLES `espacio` WRITE;
-/*!40000 ALTER TABLE `espacio` DISABLE KEYS */;
-INSERT INTO `espacio` VALUES (1,'LAB-001','Laboratorio de computo A','Laboratorio',40);
-/*!40000 ALTER TABLE `espacio` ENABLE KEYS */;
-UNLOCK TABLES;
-
---
--- Table structure for table `prestamo`
---
+DROP TABLE IF EXISTS `usuarios`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `usuarios` (
+  `idUsuarios` int NOT NULL AUTO_INCREMENT,
+  `nombre` varchar(45) DEFAULT NULL,
+  `apellidos` varchar(45) DEFAULT NULL,
+  `email` varchar(45) NOT NULL,
+  `password` varchar(255) NOT NULL,
+  `rol` enum('Administrador','Usuario') DEFAULT 'Usuario',
+  `imagenPerfil` varchar(255) DEFAULT NULL,
+  PRIMARY KEY (`idUsuarios`),
+  UNIQUE KEY `email_UNIQUE` (`email`)
+) ENGINE=InnoDB AUTO_INCREMENT=41 DEFAULT CHARSET=utf8mb3;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
 DROP TABLE IF EXISTS `prestamo`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -73,53 +77,16 @@ CREATE TABLE `prestamo` (
 ) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
---
--- Dumping data for table `prestamo`
---
-
-LOCK TABLES `prestamo` WRITE;
-/*!40000 ALTER TABLE `prestamo` DISABLE KEYS */;
-INSERT INTO `prestamo` VALUES (1,'PREST-001','Pendiente','2026-11-13','2026-12-31','09:00:00','10:00:00',1,1);
-/*!40000 ALTER TABLE `prestamo` ENABLE KEYS */;
-UNLOCK TABLES;
-
---
--- Table structure for table `usuarios`
---
-
-DROP TABLE IF EXISTS `usuarios`;
+DROP TABLE IF EXISTS `historial`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
-CREATE TABLE `usuarios` (
-  `idUsuarios` int NOT NULL AUTO_INCREMENT,
-  `nombre` varchar(45) DEFAULT NULL,
-  `apellidos` varchar(45) DEFAULT NULL,
-  `email` varchar(45) NOT NULL,
-  `password` varchar(255) NOT NULL,
-  `rol` enum('Administrador','Usuario') DEFAULT 'Usuario',
-  `imagenPerfil` varchar(255) DEFAULT NULL,
-  PRIMARY KEY (`idUsuarios`),
-  UNIQUE KEY `email_UNIQUE` (`email`)
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb3;
-/*!40101 SET character_set_client = @saved_cs_client */;
+CREATE TABLE `historial` (
+  `idhistorial` int NOT NULL,
+  `prestamo_idPrestamo` int NOT NULL,
+  `archivado_en` date DEFAULT NULL,
+  PRIMARY KEY (`idhistorial`),
+  KEY `fk_historial_prestamo1_idx` (`prestamo_idPrestamo`),
+  CONSTRAINT `fk_historial_prestamo1` FOREIGN KEY (`prestamo_idPrestamo`) REFERENCES `prestamo` (`idPrestamo`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 
---
--- Dumping data for table `usuarios`
---
-
-LOCK TABLES `usuarios` WRITE;
-/*!40000 ALTER TABLE `usuarios` DISABLE KEYS */;
-INSERT INTO `usuarios` VALUES (1,'Pepe','Martinez','ejemplo@edu.uni.com','password','Usuario',NULL);
-/*!40000 ALTER TABLE `usuarios` ENABLE KEYS */;
-UNLOCK TABLES;
-/*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
-
-/*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
-/*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;
-/*!40014 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS */;
-/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
-/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
-/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
-/*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
-
--- Dump completed on 2026-11-15 18:35:28
+SET FOREIGN_KEY_CHECKS = 1;
