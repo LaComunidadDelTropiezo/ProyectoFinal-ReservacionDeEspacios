@@ -65,9 +65,9 @@ const getPrestamoByUser = async (req, res) => {
 const postPrestamo = async (req, res) => { 
   try {
     const usuarios_idUsuarios = req.user.id;
-    const { codigo, estado, fechaInicio, fechaFin, horarioInicio, horarioFin, espacio_idEspacio } = req.body; 
+    const { codigo, estado, fechaInicio, fechaFin, horarioInicio, horarioFin, espacio_idEspacio, cantidad_personas } = req.body; 
 
-    if (!usuarios_idUsuarios || !codigo || !estado || !fechaInicio || !fechaFin || !horarioInicio || !horarioFin || !espacio_idEspacio ){
+    if (!usuarios_idUsuarios || !codigo || !estado || !fechaInicio || !fechaFin || !horarioInicio || !horarioFin || !espacio_idEspacio || !cantidad_personas ){
       console.log(codigo, estado, fechaInicio, fechaFin, horarioInicio, horarioFin, espacio_idEspacio, usuarios_idUsuarios);
       return res.status(400).json({ mensaje: 'Faltan datos obligatorios' });
     }
@@ -80,7 +80,7 @@ const postPrestamo = async (req, res) => {
     }
 
     console.log("1"); 
-    const id_insertado = await PrestamosModel.insertPrestamo(codigo, estado, fechaInicio, fechaFin, horarioInicio, horarioFin, espacio_idEspacio, usuarios_idUsuarios); 
+    const id_insertado = await PrestamosModel.insertPrestamo(codigo, estado, fechaInicio, fechaFin, horarioInicio, horarioFin, espacio_idEspacio, usuarios_idUsuarios, cantidad_personas); 
     res.status(201).json({ mensaje: 'Prestamo agregado', id_insertado }); 
     
     console.log("2");
@@ -95,14 +95,14 @@ const updatePrestamo = async (req, res) => {
   try { 
     const { id } = req.params; 
     const usuarios_idUsuarios = req.user.id;
-    const { codigo, estado, fechaInicio, fechaFin, horarioInicio, horarioFin, espacio_idEspacio } = req.body; 
+    const { codigo, estado, fechaInicio, fechaFin, horarioInicio, horarioFin, espacio_idEspacio, cantidad_personas } = req.body; 
  
-    if (!usuarios_idUsuarios || !codigo || !estado || !fechaInicio || !fechaFin || !horarioInicio || !horarioFin || !espacio_idEspacio ){
+    if (!usuarios_idUsuarios || !codigo || !estado || !fechaInicio || !fechaFin || !horarioInicio || !horarioFin || !espacio_idEspacio || !cantidad_personas ){
       console.log(codigo, estado, fechaInicio, fechaFin, horarioInicio, horarioFin, espacio_idEspacio, usuarios_idUsuarios);
       return res.status(400).json({ mensaje: 'Faltan datos obligatorios' });
     }
     
-    const filas = await PrestamosModel.updatePrestamo(codigo, estado, fechaInicio, fechaFin, horarioInicio, horarioFin, espacio_idEspacio, usuarios_idUsuarios, id); 
+    const filas = await PrestamosModel.updatePrestamo(codigo, estado, fechaInicio, fechaFin, horarioInicio, horarioFin, espacio_idEspacio, usuarios_idUsuarios,cantidad_personas, id); 
     if (filas === 0) {
       console.log('Prestamo no encontrado');
       return res.status(404).json({ mensaje: 'Prestamo no encontrado' });
