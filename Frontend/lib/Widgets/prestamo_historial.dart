@@ -4,30 +4,14 @@ import 'package:proyectofinal_reservaciondeespacios/models/space_model.dart';
 import 'package:proyectofinal_reservaciondeespacios/models/users_model.dart';
 
 class PrestamoHistorial extends StatelessWidget {
-  final int idPrestamo;
-  final String codigo;
-  final EstadoPrestamo estado;
-  final DateTime fechaInicio;
-  final DateTime fechaFin;
-  final String horarioInicio;
-  final String horarioFin;
+  final Prestamo prestamo;
   final Espacio sede;
-  final int usuarioId;
   final Usuario user;
-  final int participantes;
 
   const PrestamoHistorial({
     super.key,
-    required this.idPrestamo,
-    required this.codigo,
-    required this.estado,
-    required this.fechaInicio,
-    required this.fechaFin,
-    required this.horarioInicio,
-    required this.horarioFin,
-    required this.usuarioId,
+    required this.prestamo,
     required this.user,
-    required this.participantes,
     required this.sede,
   });
 
@@ -52,9 +36,9 @@ class PrestamoHistorial extends StatelessWidget {
           Container(
             padding: EdgeInsets.all(8),
             width: double.infinity,
-            color: colorEstado(estado, context),
+            color: colorEstado(prestamo.estado, context),
             child: Text(
-              'Estado: ${Prestamo.estadoToString(estado)}',
+              'Estado: ${Prestamo.estadoToString(prestamo.estado)}',
               style: TextStyle(color: Color(0xFFFFFFFF)),
             ),
           ),
@@ -64,7 +48,7 @@ class PrestamoHistorial extends StatelessWidget {
               vertical: 8,
             ),
             title: Text(
-              'ID: $idPrestamo - $codigo',
+              'ID: ${prestamo.idPrestamo} - ${prestamo.codigo}',
               style: const TextStyle(fontWeight: FontWeight.w600),
             ),
             subtitle: Padding(
@@ -74,13 +58,13 @@ class PrestamoHistorial extends StatelessWidget {
                   Expanded(child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('$usuarioId  ·  ${user.nombre} ${user.apellidos}  ·  ${user.email}'),
+                      Text('${prestamo.usuarioId}  ·  ${user.nombre} ${user.apellidos}  ·  ${user.email}'),
                       const SizedBox(height: 6),
                       Text('${sede.id}  ·  ${sede.nombre}  ·  ${sede.tipo}'),
                       RichText(text: TextSpan(
                         children: [
                           TextSpan(text: 'Capacidad: ', style: TextStyle(fontWeight: FontWeight.bold)),
-                          TextSpan(text: '$participantes/${sede.capacidad}')
+                          TextSpan(text: '${prestamo.participantes}/${sede.capacidad}')
                         ]
                       )),
                       const SizedBox(height: 6),

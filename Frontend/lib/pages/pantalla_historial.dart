@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:proyectofinal_reservaciondeespacios/API/loan_calls.dart';
+import 'package:proyectofinal_reservaciondeespacios/API/space_calls.dart';
+import 'package:proyectofinal_reservaciondeespacios/Widgets/prestamo_historial.dart';
 import 'package:proyectofinal_reservaciondeespacios/models/loan_model.dart';
 import 'package:proyectofinal_reservaciondeespacios/models/space_model.dart';
 import 'package:proyectofinal_reservaciondeespacios/models/users_model.dart';
@@ -8,6 +10,7 @@ import '../API/user_calls.dart';
 class PantallaHistorial extends StatefulWidget{
   final UserCalls authService = UserCalls();
   final LoanCalls loanService = LoanCalls();
+  final SpaceCalls spaceService = SpaceCalls();
 
   PantallaHistorial({
     super.key,
@@ -75,7 +78,14 @@ class _PantallaHistorialState extends State<PantallaHistorial> {
   }
 
   Future<Espacio> obtenerEspacio(int id) async {
+    Espacio sede;
 
+    try{
+      sede = await widget.spaceService.obtenerEspacioPorId(id);
+      return sede;
+    } catch (e) {
+      return Espacio(id: id, codigo: '???', nombre: '???', tipo: '???', capacidad: 0);
+    }
   }
 
   Future<Usuario> obtenerUsuario(int id) async {
@@ -128,6 +138,7 @@ class _PantallaHistorialState extends State<PantallaHistorial> {
                 final sede = histEspacio[index];
                 final user = histUsuarios[index];
 
+                return PrestamoHistorial(idPrestamo: idPrestamo, codigo: codigo, estado: estado, fechaInicio: fechaInicio, fechaFin: fechaFin, horarioInicio: horarioInicio, horarioFin: horarioFin, usuarioId: usuarioId, user: user, participantes: participantes, sede: sede)
               }
             ),
         ),

@@ -156,7 +156,7 @@ class UserCalls {
     }
 
     final res = await http.get(
-      Uri.parse('$url/datosUsuario'),
+      Uri.parse('$url/api/usuarios/getUsuarioByID/$id'),
       headers: {
         'Authorization': 'Bearer $token',
       },
