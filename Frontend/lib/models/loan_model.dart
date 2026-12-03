@@ -1,5 +1,3 @@
-import 'space_model.dart';
-
 enum EstadoPrestamo { pendiente, enAtencion, finalizado, cancelado }
 
 class Prestamo {
@@ -15,7 +13,7 @@ class Prestamo {
   
   //final Espacio sede;
   //final String nombre;
-  //final int participantes;
+  final int participantes;
 
   Prestamo({
     required this.idPrestamo,
@@ -29,7 +27,7 @@ class Prestamo {
     required this.horarioFin,
     required this.espacioId,
     required this.usuarioId,
-    //required this.participantes,
+    required this.participantes,
   });
 
   static String estadoToString(EstadoPrestamo estado){
@@ -71,7 +69,7 @@ class Prestamo {
     'fechaFin': fechaFin.toIso8601String().split('T').first,
     'horarioInicio': horarioInicio,
     'horarioFin': horarioFin,
-    //'participantes': participantes,
+    'participantes': participantes,
     //'estado': estado
     'Espacio_idEspacio': espacioId,
     'Usuarios_idUsuarios': usuarioId
@@ -86,19 +84,18 @@ class Prestamo {
     //Espacio sede;
 
     return Prestamo(
-      idPrestamo: data['idPrestamo'] as int,
-      codigo: data['codigo'] as String,
+      idPrestamo: int.tryParse(['idPrestamo'].toString()) ?? 0,
+      codigo: data['codigo']?.toString() ?? '',
       estado: estadoFromString(data['estado'] as String),
       //nombre: data['nombre'] as String,
       //sede: sede,
       fechaInicio: DateTime.parse(data['fechaInicio'].toString()),
       fechaFin: DateTime.parse(data['fechaFin'].toString()),
-      horarioInicio: data['horarioInicio'] as String,
-      horarioFin: data['horarioFin'] as String,
-      espacioId: data['Espacio_idEspacio'] as int,
-      usuarioId: data['Usuarios_idUsuarios'] as int
-      //participantes: data['participantes'] as int,
-      //estado: data['estado'] as EstadoPrestamo
+      horarioInicio: data['horarioInicio']?.toString() ?? '',
+      horarioFin: data['horarioFin']?.toString() ?? '',
+      espacioId: int.tryParse(data['Espacio_idEspacio'].toString()) ?? 0,
+      usuarioId: int.tryParse(data['Usuarios_idUsuarios'].toString()) ?? 0,
+      participantes: int.tryParse(data['participantes'].toString()) ?? 0,
     );
   }
 }

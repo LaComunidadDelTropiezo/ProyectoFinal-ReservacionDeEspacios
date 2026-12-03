@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:proyectofinal_reservaciondeespacios/widgets/map_widget.dart';
 import '../API/space_calls.dart';
 import '../models/space_model.dart';
 
@@ -123,7 +124,7 @@ class _PantallaListaRegistrosState extends State<PantallaListaRegistros> {
               ),
               const SizedBox(height: 12),
               DropdownButtonFormField<String>(
-                value: tiposDisponibles.contains(filtroTipo)
+                initialValue: tiposDisponibles.contains(filtroTipo)
                     ? filtroTipo
                     : 'Todos',
                 decoration: const InputDecoration(
@@ -207,37 +208,50 @@ class _PantallaListaRegistrosState extends State<PantallaListaRegistros> {
 
                             return Card(
                               margin: const EdgeInsets.only(bottom: 12),
-                              child: ListTile(
-                                contentPadding: const EdgeInsets.symmetric(
-                                  horizontal: 16,
-                                  vertical: 10,
-                                ),
-                                leading: CircleAvatar(
-                                  child: Icon(
-                                    espacio.tipo.toLowerCase().contains('sal')
-                                        ? Icons.meeting_room_outlined
-                                        : Icons.location_on_outlined,
+                              child: Padding(
+                                padding: EdgeInsetsGeometry.all(20),
+                                child: Row(
+                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Expanded(child:
+                                    ListTile(
+                                      contentPadding: const EdgeInsets.symmetric(
+                                        horizontal: 16,
+                                        vertical: 10,
+                                      ),
+                                      leading: CircleAvatar(
+                                        child: Icon(
+                                          espacio.tipo.toLowerCase().contains('sal')
+                                              ? Icons.meeting_room_outlined
+                                              : Icons.location_on_outlined,
+                                        ),
+                                      ),
+                                      title: Text(
+                                        espacio.nombre,
+                                        style: const TextStyle(
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                      subtitle: Padding(
+                                        padding: const EdgeInsets.only(top: 6),
+                                        child: Column(
+                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                          children: [
+                                            Text('Tipo: ${espacio.tipo}'),
+                                            Text('Capacidad: ${espacio.capacidad} personas'),
+                                            Text('ID: ${espacio.id}'),
+                                          ],
+                                        ),
+                                      ),
+                                      isThreeLine: true,
+                                    ),
                                   ),
-                                ),
-                                title: Text(
-                                  espacio.nombre,
-                                  style: const TextStyle(
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                                subtitle: Padding(
-                                  padding: const EdgeInsets.only(top: 6),
-                                  child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: [
-                                      Text('Tipo: ${espacio.tipo}'),
-                                      Text('Capacidad: ${espacio.capacidad} personas'),
-                                      Text('ID: ${espacio.id}'),
-                                    ],
-                                  ),
-                                ),
-                                isThreeLine: true,
+                                  Expanded(
+                                    child: ConstrainedBox(constraints: BoxConstraints(maxHeight: 200), child: MapScreen(latitud: espacio.longitud, longitud: espacio.latitud),),
+                                  )
+                                ],
                               ),
+                              )
                             );
                           },
                         ),

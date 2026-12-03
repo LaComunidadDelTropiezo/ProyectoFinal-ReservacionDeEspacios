@@ -1,16 +1,17 @@
 import 'dart:async';
 import 'package:catppuccin_flutter/catppuccin_flutter.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:proyectofinal_reservaciondeespacios/pages/pagina_registro_usuario.dart';
-import 'package:proyectofinal_reservaciondeespacios/pages/pantalla_inicio_sesion.dart';
+import 'package:proyectofinal_reservaciondeespacios/pages/pantalla_historial.dart';
 import 'package:proyectofinal_reservaciondeespacios/theme.dart';
 import '../API/user_calls.dart';
 
 // Paginas
 import 'pages/pantalla_principal.dart';
+import 'pages/pantalla_inicio_sesion.dart';
+import 'pages/pagina_registro_usuario.dart';
+import 'pages/pantalla_perfil.dart';
 import 'pages/pantalla_lista_registros.dart';
 import 'pages/pantalla_nueva.dart';
-import 'pages/pantalla_perfil.dart';
 import 'pages/pantalla_404.dart';
 
 // Clases
@@ -52,7 +53,6 @@ class _PersistentAppBarState extends State<PersistentAppBar> {
   String nombreUser = "";
   String? image;
 
-  // TODO(AdrianoE-Dgz): Implementar stream de usuario para que se comparta la información a través de todos los widgets
   late UsuarioController user;
 
   @override
@@ -65,7 +65,7 @@ class _PersistentAppBarState extends State<PersistentAppBar> {
   Future<void> checkLoggedIn() async {
     final Usuario? exist = await auth.obtenerDatosUsuario();
 
-    print(exist);
+    // print(exist);
 
     if(exist != null){
       user.output.add(exist);
@@ -222,6 +222,9 @@ class NavigationWidget extends StatelessWidget {
             break;
           case '/solicitarprestamo':
             page = PantallaNueva();
+            break;
+          case '/historial':
+            page = PantallaHistorial();
             break;
           /*case '/pedido':
             page = PantallaNueva(gestor: gestor);
