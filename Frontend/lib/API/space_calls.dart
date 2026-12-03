@@ -5,12 +5,12 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 class SpaceCalls {
   final secureStorage = const FlutterSecureStorage();
-  String _url = 'https://your-site.com/endpoint';
+  String _url = 'http://localhost:3000';
   List<Espacio> espacios = [];
 
   // Llamada para obtener lista de todos los espacios
   Future<List<Espacio>> obtenerEspacios() async {
-    final res = await http.get(Uri.parse('$_url/getEspacios'));
+    final res = await http.get(Uri.parse('$_url/api/espacios/getEspacios'));
 
     if(res.statusCode == 200){
       final data = jsonDecode(res.body);
@@ -37,7 +37,7 @@ class SpaceCalls {
   }
 
   Future<Espacio> obtenerEspacioPorId(int id) async {
-    final res = await http.get(Uri.parse('$_url/getEspacioById/$id'));
+    final res = await http.get(Uri.parse('$_url/api/espacios/getEspacioById/$id'));
     if(res.statusCode == 200){
       final data = jsonDecode(res.body);
       return Espacio.fromJson(data);
@@ -49,7 +49,7 @@ class SpaceCalls {
   }
 
   Future<Espacio> obtenerEspacioPorCodigo(String codigo) async {
-    final res = await http.get(Uri.parse('$_url/getEspacioByCodigo/${Uri.encodeComponent(codigo)}'));
+    final res = await http.get(Uri.parse('$_url/api/espacios/getEspacioByCodigo/${Uri.encodeComponent(codigo)}'));
     if(res.statusCode == 200){
       final data = jsonDecode(res.body);
       return Espacio.fromJson(data);
@@ -61,7 +61,7 @@ class SpaceCalls {
   }
 
   Future<Espacio> obtenerEspacioPorNombre(String nombre) async {
-    final res = await http.get(Uri.parse('$_url/getEspacioByName/${Uri.encodeComponent(nombre)}'));
+    final res = await http.get(Uri.parse('$_url/api/espacios/getEspacioByName/${Uri.encodeComponent(nombre)}'));
     if(res.statusCode == 200){
       final data = jsonDecode(res.body);
       return Espacio.fromJson(data);
@@ -73,7 +73,7 @@ class SpaceCalls {
   }
 
   Future<List<Espacio>> obtenerEspacioPorTipo(String tipo) async {
-    final res = await http.get(Uri.parse('$_url/getEspaciosByTipo/${Uri.encodeComponent(tipo)}'));
+    final res = await http.get(Uri.parse('$_url/api/espacios/getEspaciosByTipo/${Uri.encodeComponent(tipo)}'));
     if(res.statusCode == 200){
       final data = jsonDecode(res.body);
       return (data as List).map((e) => Espacio.fromJson(e)).toList();
@@ -90,7 +90,7 @@ class SpaceCalls {
       throw Exception('No hay una sesión iniciada');
     }
     final res = await http.put(
-      Uri.parse('$_url/actualizarEspacio/$id'),
+      Uri.parse('$_url/api/espacios/actualizarEspacio/$id'),
       headers: {
         'Content-Type': 'application/json',
         'Authorization': 'Bearer $token',
@@ -118,7 +118,7 @@ class SpaceCalls {
       throw Exception('No hay una sesión iniciada');
     }
     final res = await http.delete(
-      Uri.parse('$_url/borrarEspacio/$id'),
+      Uri.parse('$_url/api/espacios/borrarEspacio/$id'),
       headers: {
         'Authorization': 'Bearer $token',
       }

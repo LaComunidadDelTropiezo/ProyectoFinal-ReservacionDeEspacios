@@ -1,0 +1,121 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:proyectofinal_reservaciondeespacios/widgets/map_widget.dart';
+//import '../model/incidencia.dart';
+//import '../services/gestor_incidencias.dart';
+//import 'pantalla_detalle.dart';
+import 'pantalla_nueva.dart';
+
+class PantallaPrincipal extends StatefulWidget {
+  const PantallaPrincipal({super.key});
+
+  @override
+  State<PantallaPrincipal> createState() => _PantallaPrincipalState();
+}
+
+class _PantallaPrincipalState extends State<PantallaPrincipal> {
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      height: double.infinity,
+      decoration: const BoxDecoration(
+        image: DecorationImage(
+          image: AssetImage(''),
+          fit: BoxFit.cover,
+        ),
+      ),
+      child: Container(
+        padding: const EdgeInsets.only(top: 100),
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            colors: [
+              Colors.blue.shade900.withOpacity(0.6),
+              Colors.indigo.shade900.withOpacity(0.6),
+            ],
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+          ),
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Image.asset(
+              '',
+              width: 700,
+              fit: BoxFit.contain,
+            ),
+
+            const SizedBox(height: 30),
+
+            Wrap(
+              alignment: WrapAlignment.center,
+              spacing: 20,
+              runSpacing: 20,
+              children: [
+                ElevatedButton(
+                  onPressed: () {
+                    Navigator.pushNamed(
+                      context,
+                      '/listaregistros',
+                    );
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color(0xFFF6C44B),
+                    foregroundColor: const Color(0xFF7A4A24),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 30,
+                      vertical: 12,
+                    ),
+                  ),
+                  child: const Text(
+                    'Ver lista de Ubicaciones',
+                    style: TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                ),
+
+                ElevatedButton(
+                  onPressed: () {
+                    Navigator.pushNamed(
+                      context,
+                      '/solicitarprestamo',
+                    );
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color(0xFF6DBE45),
+                    foregroundColor: const Color(0xFF20450D),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 30,
+                      vertical: 12,
+                    ),
+                  ),
+                  child: const Text(
+                    'Solicitar préstamo de espacio',
+                    style: TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                ),
+                /*ElevatedButton(
+                  onPressed: () {
+                    Navigator.pushNamed(context, '/Menu');
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color(0xFF6DBE45),
+                    foregroundColor: const Color(0xFF20450D),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 30,
+                      vertical: 12,
+                    ),
+                  ),
+                  child: const Text(
+                    'Vea nuestro menu',
+                    style: TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                ),*/
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
