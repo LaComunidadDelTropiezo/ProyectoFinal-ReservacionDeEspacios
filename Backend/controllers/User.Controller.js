@@ -8,7 +8,9 @@ const fs = require('fs');
 const { 
     findUserByEmail,
     findUserById,
-    findUserByName,
+    findUserByFirstName,
+    findUserByFullName,
+    findUserByLastName,
     createUser,
     updateImagen
     //findUserByUsername,
@@ -43,14 +45,14 @@ const register = async (req, res) => {
 
     if (!email.endsWith("@gmail.com")) {
       return res.status(400).json({ msg: "Solo se permiten correos Gmail" })
-    }
+    } 
     
     const existingEmail = await findUserByEmail(email);
     if (existingEmail) {
       return res.status(409).json({ msg: "Este correo ya está registrado" });
     }
 
-    const existingUser = await findUserByName(nombre);
+    const existingUser = await findUserByFullName(nombre, apellidos)
     if (existingUser) {
       return res.status(409).json({ msg: "Este usuario ya existe" });
     }
