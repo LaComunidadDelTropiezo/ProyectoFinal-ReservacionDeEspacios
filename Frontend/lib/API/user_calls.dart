@@ -49,6 +49,8 @@ class UserCalls {
   }
 
   Future<Usuario> iniciarSesion(String user, String password) async {
+    // print("Accede a inicio sesión");
+    
     final res = await http.post(
       Uri.parse('$url/api/usuarios/login'),
       headers: {
@@ -61,6 +63,7 @@ class UserCalls {
     );
 
     if (res.statusCode == 200){
+      // print("Accede a Res Status");
       final data = jsonDecode(res.body);
 
       await secureStorage.write(key: 'jwt', value: data['token']);
@@ -71,6 +74,7 @@ class UserCalls {
         data['usuario'] as Map<String, dynamic>
       );
 
+      // print(loggedUser);
 
       return loggedUser;
     }
@@ -149,6 +153,33 @@ class UserCalls {
     }
   }
 
+  Future<Usuario> obtenerUsuarioParticular(int id) async {
+    final token = await secureStorage.read(key: 'jwt');
+    if (token == null){
+      throw Exception('No hay un token de sesion');
+    }
+
+    final res = await http.get(
+      Uri.parse('$url/api/usuarios/getUsuarioByID/$id'),
+      headers: {
+        'Authorization': 'Bearer $token',
+      },
+    );
+
+    if(res.statusCode == 200){
+      final data = jsonDecode(res.body);
+
+      final usuario = Usuario.fromJson(data['usuario']);
+
+      return usuario;
+    }
+    else{
+      final data = jsonDecode(res.body);
+      throw Exception(data['msg'] ?? 'Error al obtener usuario');
+      // return null;
+    }
+  }
+
   Future<void> cerrarSesion() async {
     await secureStorage.delete(key: 'jwt');
     await prefs.remove(clave);
@@ -171,7 +202,7 @@ class UserCalls {
     try{
       imageBytes = await imagen.xFile.readAsBytes();
     } catch (e) {
-      print("ERROR AL OBTENER BYTES");
+      // print("ERROR AL OBTENER BYTES");
       throw Exception("ERROR AL OBTENER BYTES");
     }
 

@@ -8,7 +8,6 @@ import 'package:proyectofinal_reservaciondeespacios/main.dart' show url;
 
 class LoanCalls {
   final secureStorage = const FlutterSecureStorage();
-  String url = 'http://localhost:3000';
 
   Future<List<Prestamo>> obtenerPrestamos() async {
     final token = await secureStorage.read(key: 'jwt');

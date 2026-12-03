@@ -176,6 +176,7 @@ class _PantallaNuevaState extends State<PantallaNueva>{
         horarioFin: horaTexto(horaFin),
         espacioId: espacioSeleccionado!.id,
         usuarioId: 0,
+        participantes: 0
       );
 
       await loanCalls.guardarPrestamo(prestamo);
@@ -287,7 +288,7 @@ class _PantallaNuevaState extends State<PantallaNueva>{
                 )
               else
                 DropdownButtonFormField<Espacio>(
-                  value: espacioSeleccionado,
+                  initialValue: espacioSeleccionado,
                   isExpanded: true,
                   decoration: const InputDecoration(
                     labelText: 'Espacio solicitado',

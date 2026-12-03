@@ -7,6 +7,7 @@
 */
 
 class Usuario {
+  final int id;
   final String nombre;
   final String apellidos;
   final String email;
@@ -14,6 +15,7 @@ class Usuario {
   final String rol;
 
   Usuario({
+    required this.id,
     required this.nombre,
     required this.apellidos,
     required this.email,
@@ -34,8 +36,9 @@ class Usuario {
 
   // De Mapa a Usuario
   factory Usuario.fromJson(Map<String, dynamic> data) {
-    print("Transformar a JSON $data");
+    // print("Transformar a JSON $data");
     return Usuario(
+      id: int.tryParse(data['id'].toString()) ?? 0,
       nombre: data['nombre']?.toString() ?? '',
       apellidos: data['apellidos']?.toString() ?? '',
       email: data['email']?.toString() ?? '',

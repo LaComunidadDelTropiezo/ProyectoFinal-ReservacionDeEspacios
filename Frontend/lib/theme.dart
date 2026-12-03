@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 ThemeData catppuccinTheme(Flavor flavor) {
   Color primaryColor = flavor.teal;
-  Color secondaryColor = flavor.mauve;
+  Color secondaryColor = flavor.pink;
   Color tertiaryColor = flavor.rosewater;
 
   Color darken(Color color, [double amount = .1]) {
@@ -56,6 +56,9 @@ Color desaturate(Color color, [double amount = .1]) {
         tertiaryContainer: darken(desaturate(tertiaryColor, 0.2)),
         surface: flavor.crust,
         onSurface: flavor.text,
+        surfaceBright: flavor.surface0,
+        surfaceContainer: flavor.surface1,
+        surfaceContainerLow: flavor.surface2
       ),
       primaryColor: primaryColor,
       primaryColorDark: darken(primaryColor, .1),

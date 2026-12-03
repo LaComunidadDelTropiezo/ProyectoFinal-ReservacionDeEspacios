@@ -32,7 +32,7 @@ function isAdmin(req, res, next){
     return res.status(401).json({ msg: "No autenticado" });
   }
 
-  if (req.user.rol !== "admin") {
+  if (req.user.rol !== "Administrador") {
     return res.status(403).json({ msg: "Acceso solo para administradores" });
   }
 

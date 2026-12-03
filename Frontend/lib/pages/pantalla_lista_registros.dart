@@ -124,7 +124,7 @@ class _PantallaListaRegistrosState extends State<PantallaListaRegistros> {
               ),
               const SizedBox(height: 12),
               DropdownButtonFormField<String>(
-                value: tiposDisponibles.contains(filtroTipo)
+                initialValue: tiposDisponibles.contains(filtroTipo)
                     ? filtroTipo
                     : 'Todos',
                 decoration: const InputDecoration(
