@@ -8,7 +8,7 @@ import 'package:proyectofinal_reservaciondeespacios/main.dart' show url;
 
 class LoanCalls {
   final secureStorage = const FlutterSecureStorage();
-  String url = 'https://your-site.com/endpoint';
+  String url = 'http://localhost:3000';
 
   Future<List<Prestamo>> obtenerPrestamos() async {
     final token = await secureStorage.read(key: 'jwt');
@@ -16,7 +16,7 @@ class LoanCalls {
       throw Exception('No hay una sesión iniciada');
     }
     final res = await http.get(
-      Uri.parse('$url/obtenerPrestamos'),
+      Uri.parse('$url/api/prestamos/obtenerPrestamos'),
       headers: {
         'Authorization': 'Bearer $token'
       }
@@ -38,7 +38,7 @@ class LoanCalls {
       throw Exception('No hay una sesión iniciada');
     }
     final res = await http.get(
-      Uri.parse('$url/obtenerPrestamoId/$id'),
+      Uri.parse('$url/api/prestamos/obtenerPrestamoId/$id'),
       headers: {
         'Authorization': 'Bearer $token'
       }
@@ -59,7 +59,7 @@ class LoanCalls {
       throw Exception('No hay una sesión iniciada');
     }
     final res = await http.get(
-      Uri.parse('$url/obtenerPrestamoCodigo/${Uri.encodeComponent(codigo)}'),
+      Uri.parse('$url/api/prestamos/obtenerPrestamoCodigo/${Uri.encodeComponent(codigo)}'),
       headers: {
         'Authorization': 'Bearer $token'
       }
@@ -80,7 +80,7 @@ class LoanCalls {
       throw Exception('No hay una sesión iniciada');
     }
     final res = await http.get(
-      Uri.parse('$url/obtenerPrestamoUsuario'),
+      Uri.parse('$url/api/prestamos/obtenerPrestamoUsuario'),
       headers: {
         'Authorization': 'Bearer $token'
       }
@@ -101,7 +101,7 @@ class LoanCalls {
       throw Exception('No hay una sesión iniciada');
     }
     final res = await http.post(
-      Uri.parse('$url/guardarPrestamo'),
+      Uri.parse('$url/api/prestamos/guardarPrestamo'),
       headers: {
         'Content-Type': 'application/json',
         'Authorization': 'Bearer $token'
@@ -132,7 +132,7 @@ class LoanCalls {
       throw Exception('No hay una sesión iniciada');
     }
     final res = await http.put(
-      Uri.parse('$url/actualizarPrestamo/${prestamo.idPrestamo}'),
+      Uri.parse('$url/api/prestamos/actualizarPrestamo/${prestamo.idPrestamo}'),
       headers: {
         'Content-Type': 'application/json',
         'Authorization': 'Bearer $token',
@@ -163,7 +163,7 @@ class LoanCalls {
       throw Exception('No hay un token de sesion');
     }
     final res = await http.delete(
-      Uri.parse('$url/borrarPrestamo/$id'),
+      Uri.parse('$url/api/prestamos/borrarPrestamo/$id'),
       headers: {
         'Authorization': 'Bearer $token',
       }
