@@ -71,7 +71,14 @@ const postPrestamo = async (req, res) => {
       console.log(codigo, estado, fechaInicio, fechaFin, horarioInicio, horarioFin, espacio_idEspacio, usuarios_idUsuarios);
       return res.status(400).json({ mensaje: 'Faltan datos obligatorios' });
     }
- 
+    
+    prestamoExistente = PrestamosModel.findPrestamoByHourAndDate(fechaInicio, fechaFin, horarioInicio, horarioFin);
+    print(prestamoExistente);
+    if(prestamoExistente.estado == "En proceso"){
+      console.log(codigo, estado, fechaInicio, fechaFin, horarioInicio, horarioFin, espacio_idEspacio, usuarios_idUsuarios);
+      return res.status(400).json({ mensaje: 'Este horario ya tiene un prestamo activo' });
+    }
+
     console.log("1"); 
     const id_insertado = await PrestamosModel.insertPrestamo(codigo, estado, fechaInicio, fechaFin, horarioInicio, horarioFin, espacio_idEspacio, usuarios_idUsuarios); 
     res.status(201).json({ mensaje: 'Prestamo agregado', id_insertado }); 
