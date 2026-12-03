@@ -33,7 +33,8 @@ async function validarCaptcha(token){
 */
 // REGISTRO
 const register = async (req, res) => {
-  console.log("---------------- Registro ----------------");
+  const regexEmail = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/;
+  console.log("---------------- Registro ----------------")
   try {
     const { nombre, apellidos, email, password } = req.body;
 
@@ -43,10 +44,10 @@ const register = async (req, res) => {
       return res.status(400).json({ msg: "Todos los campos son obligatorios" });
     }
 
-    if (!email.endsWith("@gmail.com")) {
-      return res.status(400).json({ msg: "Solo se permiten correos Gmail" });
-    }
-
+    if (!regexEmail.test(email)) {
+      return res.status(400).json({ msg: "El correo no es válido" })
+    } 
+    
     const existingEmail = await findUserByEmail(email);
     if (existingEmail) {
       return res.status(409).json({ msg: "Este correo ya está registrado" });
@@ -108,9 +109,11 @@ async function login(req, res) {
       usuario: {
         // user: usuario.user,
         nombre: usuario.nombre,
+        apellidos: usuario.apellidos,
         email: usuario.email,
-        rol: usuario.rol,
-      },
+        imagen: usuario.imagenPerfil,
+        rol: usuario.rol
+      }
     });
   } catch (error) {
     console.error(error);

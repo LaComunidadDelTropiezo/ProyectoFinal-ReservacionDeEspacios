@@ -7,7 +7,6 @@
 */
 
 class Usuario {
-  final String id; // Más que un número puede ser tal cual el tag de usuario imo
   final String nombre;
   final String apellidos;
   final String email;
@@ -15,7 +14,6 @@ class Usuario {
   final String rol;
 
   Usuario({
-    required this.id,
     required this.nombre,
     required this.apellidos,
     required this.email,
@@ -25,7 +23,6 @@ class Usuario {
 
   // De Usuario a Mapa
   Map<String, dynamic> toJson() => {
-    'id': id,
     'nombre': nombre,
     'imagen': imagen,
     'rol': rol,
@@ -33,13 +30,18 @@ class Usuario {
 
   // De Mapa a Usuario
   factory Usuario.fromJson(Map<String, dynamic> data) {
+    print("Transformar a JSON $data");
     return Usuario(
-      id: data['id'] as String,
-      nombre: data['nombre'] as String,
-      apellidos: data['apellidos'] as String,
-      email: data['email'] as String,
-      imagen: data['imagen'] as String,
-      rol: data['rol'] as String
+      nombre: data['nombre']?.toString() ?? '',
+      apellidos: data['apellidos']?.toString() ?? '',
+      email: data['email']?.toString() ?? '',
+      imagen: data['imagen']?.toString() ?? '',
+      rol: data['rol']?.toString() ?? ''
     );
+  }
+
+  @override
+  String toString() {
+    return "$nombre, $apellidos, $email";
   }
 }
