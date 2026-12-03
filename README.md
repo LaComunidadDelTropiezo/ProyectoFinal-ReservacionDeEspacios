@@ -35,6 +35,7 @@ Para la BD en localhost, se deben seguir los siguientes pasos
 - Dentro de esa conexion, importar los archivos SQL
     - Primero importar "DB_Creacion" para crear la BD y las tablas
     - Despues importar "DB_Configuracion_ejemplos.sql" para llenar las tablas de registrsos
+- Ambos archivos estan guardados dentro de ./Backend/SQL
 
 ## Ejecucion
 
