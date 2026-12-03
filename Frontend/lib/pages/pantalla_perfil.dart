@@ -384,6 +384,7 @@ class _UserPageState extends State<UserPage> {
                       horarioFin: _formatearHora(horaFin),
                       espacioId: espacioId,
                       usuarioId: prestamo.usuarioId,
+                      participantes: prestamo.participantes,
                     );
 
                     try {

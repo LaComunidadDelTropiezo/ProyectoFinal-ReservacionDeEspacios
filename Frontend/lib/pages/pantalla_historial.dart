@@ -84,7 +84,7 @@ class _PantallaHistorialState extends State<PantallaHistorial> {
       sede = await widget.spaceService.obtenerEspacioPorId(id);
       return sede;
     } catch (e) {
-      return Espacio(id: id, codigo: '???', nombre: '???', tipo: '???', capacidad: 0);
+      return Espacio(id: id, codigo: '???', nombre: '???', tipo: '???', capacidad: 0, longitud: 0, latitud: 0);
     }
   }
 
