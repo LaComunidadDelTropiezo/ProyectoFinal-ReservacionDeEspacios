@@ -1,37 +1,54 @@
 const connection = require("../db/conexion.js");
 
-async function findUserByEmail(email){
+async function findUserByEmail(email) {
   const [rows] = await connection.query(
     "SELECT * FROM usuarios WHERE email = ?",
-    [email]
+    [email],
   );
   return rows[0];
-};
+}
 
-async function findUserById(id){
+async function findUserById(id) {
   const [rows] = await connection.query(
     "SELECT * FROM usuarios WHERE idUsuarios = ?",
-    [id]
+    [id],
   );
   return rows[0];
-};
+}
 
-async function findUserByName(nombre){
+async function findUserByFirstName(nombre) {
   const [rows] = await connection.query(
     "SELECT * FROM usuarios WHERE nombre = ?",
-    [nombre]
+    [nombre],
   );
   return rows[0];
-};
+}
 
-async function createUser(nombre, apellidos, email, password){
+async function findUserByLastName(apellidos) {
+  const [rows] = await connection.query(
+    "SELECT * FROM usuarios WHERE apellidos = ?",
+    [apellidos],
+  );
+  return rows[0];
+}
+
+async function findUserByFullName(nombre, apellidos) {
+  const [rows] = await connection.query(
+    "SELECT * FROM usuarios WHERE nombre = ? AND apellidos = ?",
+    [nombre, apellidos],
+  );
+
+  return rows[0];
+}
+
+async function createUser(nombre, apellidos, email, password) {
   const [result] = await connection.query(
     "INSERT INTO usuarios (nombre, apellidos, email, password) VALUES (?, ?, ?, ?)",
-    [nombre, apellidos, email, password]
+    [nombre, apellidos, email, password],
   );
 
   return result.insertId;
-};
+}
 
 /*
 async function updateAttempts(id, intentos, bloqueo){
@@ -51,20 +68,22 @@ async function saveResetToken(id, resetToken, expires){
 };
 */
 
-async function updateImagen(imagen, id){
+async function updateImagen(imagen, id) {
   const [result] = await connection.query(
     "UPDATE usuarios SET imagenPerfil = ? WHERE idUsuarios = ?",
-    [imagen, id]
+    [imagen, id],
   );
   return result.affectedRows;
-};
+}
 
 module.exports = {
-    findUserByEmail,
-    findUserById,
-    findUserByName,
-    createUser,
-    updateImagen
-    //updateAttempts,
-    //saveResetToken
-}
+  findUserByEmail,
+  findUserById,
+  findUserByFirstName,
+  findUserByLastName,
+  findUserByFullName,
+  createUser,
+  updateImagen,
+  //updateAttempts,
+  //saveResetToken
+};
