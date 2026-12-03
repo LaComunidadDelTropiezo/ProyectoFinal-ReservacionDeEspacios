@@ -4,6 +4,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:http/http.dart' as http;
 import 'package:proyectofinal_reservaciondeespacios/models/users_model.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:http_parser/http_parser.dart';
 // Secure Storage está para guardar el JWT específicamente
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
@@ -184,7 +185,7 @@ class UserCalls {
     
     final request = http.MultipartRequest('POST', Uri.parse('$url/api/usuarios/guardarImagen'));
     request.headers['Authorization'] = 'Bearer $token';
-    request.files.add(http.MultipartFile.fromBytes('imagen', imageBytes));
+    request.files.add(http.MultipartFile.fromBytes('imagen', imageBytes, filename: imagen.name, contentType: MediaType('image', extension == 'jpg' ? 'jpeg' : extension)));
     
     final res = await request.send();
     final response = await http.Response.fromStream(res);
