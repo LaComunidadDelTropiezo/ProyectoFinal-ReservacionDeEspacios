@@ -41,10 +41,22 @@ Para la BD en localhost, se deben seguir los siguientes pasos
 Para ejecutar el proyecto, se debe seguir lo siguiente
 
 1. Entrar al frontend dentro de una consola
-	 > ./ProyectoFinal-ReservacionDeEspacios/Frontend/
+
+	    > ./ProyectoFinal-ReservacionDeEspacios/Frontend/
 	 
 2. Ejecutar lo siguiente.
-	> flutter run -d {Dispositivo que se va a usar (Windows, Chrome, Edge, Celular)}
+
+	    > flutter run -d {Dispositivo que se va a usar (Windows, Chrome, Edge, Celular)}
+
+3. Si se ejecuta como local host Entrar al back.
+
+        > ./ProyectoFinal-ReservacionDeEspacios/Backend/
+
+    3.1. Ejecutar lo siguiente
+    
+        > npm start dev
+
+Nota: la conexion a la BD local debe de estar activa
 
 ## Acceso
 
