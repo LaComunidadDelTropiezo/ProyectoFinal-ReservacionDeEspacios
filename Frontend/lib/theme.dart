@@ -2,8 +2,37 @@ import 'package:catppuccin_flutter/catppuccin_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 
 ThemeData catppuccinTheme(Flavor flavor) {
-  Color primaryColor = flavor.mauve;
-  Color secondaryColor = flavor.pink;
+  Color primaryColor = flavor.teal;
+  Color secondaryColor = flavor.mauve;
+  Color tertiaryColor = flavor.rosewater;
+
+  Color darken(Color color, [double amount = .1]) {
+  assert(amount >= 0 && amount <= 1);
+
+  final hsl = HSLColor.fromColor(color);
+  final hslDark = hsl.withLightness((hsl.lightness - amount).clamp(0.0, 1.0));
+
+  return hslDark.toColor();
+}
+
+Color lighten(Color color, [double amount = .1]) {
+  assert(amount >= 0 && amount <= 1);
+
+  final hsl = HSLColor.fromColor(color);
+  final hslLight = hsl.withLightness((hsl.lightness + amount).clamp(0.0, 1.0));
+
+  return hslLight.toColor();
+}
+
+Color desaturate(Color color, [double amount = .1]) {
+  assert(amount >= 0 && amount <= 1);
+
+  final hsl = HSLColor.fromColor(color);
+  final hslLight = hsl.withSaturation((hsl.saturation - amount).clamp(0.0, 1.0));
+
+  return hslLight.toColor();
+}
+
   return ThemeData(
       useMaterial3: true,
       appBarTheme: AppBarTheme(
@@ -13,21 +42,30 @@ ThemeData catppuccinTheme(Flavor flavor) {
           backgroundColor: flavor.crust,
           foregroundColor: flavor.mantle),
       colorScheme: ColorScheme(
-        background: flavor.base,
         brightness: Brightness.light,
-        error: flavor.surface2,
-        onBackground: flavor.text,
-        onError: flavor.red,
-        onPrimary: primaryColor,
-        onSecondary: secondaryColor,
-        onSurface: flavor.text,
+        error: flavor.red,
+        onError: flavor.crust,
         primary: flavor.crust,
-        secondary: flavor.mantle,
-        surface: flavor.surface0,
+        onPrimary: primaryColor,
+        primaryContainer: darken(desaturate(primaryColor, 0.2)),
+        onSecondary: flavor.crust,
+        secondary: secondaryColor,
+        secondaryContainer: darken(desaturate(secondaryColor, 0.5)),
+        onTertiary: flavor.crust,
+        tertiary: tertiaryColor,
+        tertiaryContainer: darken(desaturate(tertiaryColor, 0.2)),
+        surface: flavor.crust,
+        onSurface: flavor.text,
       ),
+      primaryColor: primaryColor,
+      primaryColorDark: darken(primaryColor, .1),
+      primaryColorLight: lighten(primaryColor),
       textTheme: const TextTheme().apply(
         bodyColor: flavor.text,
         displayColor: primaryColor,
+      ),
+      buttonTheme: ButtonThemeData(
+        buttonColor: flavor.text,
       ),
       floatingActionButtonTheme: const FloatingActionButtonThemeData(
         elevation: 0,

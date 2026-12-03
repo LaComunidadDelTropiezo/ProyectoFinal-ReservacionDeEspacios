@@ -4,17 +4,20 @@ import 'package:material_ui/material_ui.dart';
 import 'package:proyectofinal_reservaciondeespacios/pages/pagina_registro_usuario.dart';
 import 'package:proyectofinal_reservaciondeespacios/pages/pantalla_inicio_sesion.dart';
 import 'package:proyectofinal_reservaciondeespacios/theme.dart';
+import '../API/user_calls.dart';
 
 // Paginas
 import 'pages/pantalla_principal.dart';
 import 'pages/pantalla_lista_registros.dart';
 import 'pages/pantalla_nueva.dart';
-//import 'pages/pantalla_inicio_sesion.dart';
-//import 'pages/pantalla_detalle.dart';
+import 'pages/pantalla_perfil.dart';
 import 'pages/pantalla_404.dart';
 
 // Clases
 import 'models/users_model.dart';
+
+// URL
+const String url = "http://localhost:3000";
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -44,7 +47,10 @@ class PersistentAppBar extends StatefulWidget {
 }
 
 class _PersistentAppBarState extends State<PersistentAppBar> {
+  final UserCalls auth = UserCalls();
   bool sesionActiva = false;
+  String nombreUser = "";
+  String? image;
 
   // TODO(AdrianoE-Dgz): Implementar stream de usuario para que se comparta la información a través de todos los widgets
   late UsuarioController user;
@@ -52,18 +58,43 @@ class _PersistentAppBarState extends State<PersistentAppBar> {
   @override
   void initState() {
     user = UsuarioController();
+    checkLoggedIn();
     super.initState();
   }
 
-  void sessionActive() {
-    setState(() {
-      sesionActiva = true;
-    });
+  Future<void> checkLoggedIn() async {
+    final Usuario? exist = await auth.obtenerDatosUsuario();
+
+    print(exist);
+
+    if(exist != null){
+      user.output.add(exist);
+      sessionActive();
+    } else {
+      await auth.cerrarSesion();
+    }
   }
 
-  void sessionStop() {
+  void sessionActive() async {
+    user.input.listen(
+      (data) => setState(() {
+        sesionActiva = true;
+        nombreUser = data.nombre;
+
+        if(data.imagen != '') {
+          image = "$url/images/${data.imagen}";
+        } else {
+          image = null;
+        }
+      }) 
+    );
+  }
+
+  void sessionStop() async {
+    await auth.cerrarSesion();
+
     setState(() {
-      sesionActiva = true;
+      sesionActiva = false;
     });
   }
 
@@ -76,15 +107,70 @@ class _PersistentAppBarState extends State<PersistentAppBar> {
           // Si ha iniciado sesión
           sesionActiva ? 
           // Muestra icono de usuario
-          IconButton(
-            icon: Icon(Icons.account_circle),
-            onPressed: () => print("Soy ${user.input.toString()}"),
+          Padding(
+            padding: EdgeInsetsGeometry.only(right: 10.0),
+            child: Row(
+              children: [
+                GestureDetector(
+                  child: Row(
+                    spacing: 5.0,
+                    children: [
+                      image != null ?
+                        CircleAvatar(
+                          backgroundImage: NetworkImage(image!),
+                        )
+                        :
+                        CircleAvatar(
+                          backgroundColor: Theme.of(context).primaryColor,
+                          child: Text(nombreUser.substring(0,1),style: TextStyle(color: Theme.of(context).colorScheme.surface),)
+                        )
+                      ,
+                      Text(nombreUser, style: TextStyle(color: Theme.of(context).colorScheme.shadow))
+                    ]
+                  ),
+                  onTap: () => showDialog<void>(
+                    context: context,
+                    builder: (context) => AlertDialog(content: UserPage(user: user)),
+                  ),
+                ),
+                IconButton(
+                  tooltip: "Cerrar Sesión",
+                  icon: Icon(Icons.logout, color: catppuccin.latte.overlay2,),
+                  onPressed: () {
+                    showDialog<void>(
+                        context: context,
+                        builder: (context) => AlertDialog(
+                          title: Text("Cerrar Sesión"),
+                          content: Text("¿Está seguro de cerrar sesión?"),
+                          actions: [
+                            ElevatedButton(
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: Theme.of(context).colorScheme.primaryContainer
+                              ),
+                              onPressed: () {sessionStop(); Navigator.of(context).pop(true);},
+                              child: Text("Si")
+                            ),
+                            ElevatedButton(
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: Theme.of(context).colorScheme.secondaryContainer
+                              ),
+                              onPressed: () => Navigator.of(context).pop(true),
+                              child: Text("No")
+                            )
+                          ],
+                        )
+                    );
+                  },
+                ),
+              ]
+            )
           )
           :
           // Muestra opción para acceder
           Row(
             children: [
               IconButton(
+                tooltip: "Iniciar Sesión",
                 icon: Icon(Icons.login, color: catppuccin.latte.overlay2,),
                 onPressed: () {
                   showDialog<void>(
@@ -94,6 +180,7 @@ class _PersistentAppBarState extends State<PersistentAppBar> {
                 },
               ),
               IconButton(
+                tooltip: "Registrate",
                 icon: Icon(Icons.app_registration_outlined, color: catppuccin.latte.overlay2,),
                 onPressed: () {
                   showDialog<void>(
@@ -142,6 +229,9 @@ class NavigationWidget extends StatelessWidget {
           */
           case '/login':
             page = LoginPage(user: user, activar: activar);
+            break;
+          case '/perfil':
+            page = UserPage(user: user);
             break;
           default:
             page = PantallaError();
