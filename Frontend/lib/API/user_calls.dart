@@ -139,6 +139,32 @@ class UserCalls {
     }
   }
 
+  Future<Usuario> obtenerUsuarioParticular(int id) async {
+    final token = await secureStorage.read(key: 'jwt');
+    if (token == null){
+      throw Exception('No hay un token de sesion');
+    }
+
+    final res = await http.get(
+      Uri.parse('$url/datosUsuario'),
+      headers: {
+        'Authorization': 'Bearer $token',
+      },
+    );
+
+    if(res.statusCode == 200){
+      final data = jsonDecode(res.body);
+
+      final usuario = Usuario.fromJson(data['usuario']);
+
+      return usuario;
+    }
+    else{
+      final data = jsonDecode(res.body);
+      throw Exception(data['msg'] ?? 'Error al obtener usuario');
+    }
+  }
+
   Future<void> cerrarSesion() async {
     await secureStorage.delete(key: 'jwt');
     await prefs.remove(clave);

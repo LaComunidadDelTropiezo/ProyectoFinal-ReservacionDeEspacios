@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:proyectofinal_reservaciondeespacios/API/loan_calls.dart';
 import 'package:proyectofinal_reservaciondeespacios/models/loan_model.dart';
+import 'package:proyectofinal_reservaciondeespacios/models/space_model.dart';
+import 'package:proyectofinal_reservaciondeespacios/models/users_model.dart';
 import '../API/user_calls.dart';
 
 class PantallaHistorial extends StatefulWidget{
@@ -65,6 +67,21 @@ class _PantallaHistorialState extends State<PantallaHistorial> {
     });
   }
 
+  Espacio obtenerEspacio(int id) async {
+
+  }
+
+  Future<Usuario> obtenerUsuario(int id) async {
+    Usuario user;
+
+    try{
+      user = await widget.authService.obtenerUsuarioParticular(id);
+      return user;
+    } catch (e) {
+      return Usuario(nombre: '???', apellidos: '???', email: '???', imagen: '', rol: 'Usuario');
+    }
+  }
+
   @override
   void initState() {
     comprobarAcceso();
@@ -85,19 +102,27 @@ class _PantallaHistorialState extends State<PantallaHistorial> {
         child: _loading ? 
         const Center(child: CircularProgressIndicator())
         :
-        Column(
-          children: _errorMessage != null ?
-          [
-            Text(_errorMessage!),
-            ElevatedButton(
-              onPressed: () => Navigator.of(context).pushReplacementNamed('/'),
-              child: Text("Retornar a inicio")
-            )
-          ]
+        _errorMessage != null ?
+          Column(
+            children:[
+              Text(_errorMessage!),
+              ElevatedButton(
+                onPressed: () => Navigator.of(context).pushReplacementNamed('/'),
+                child: Text("Retornar a inicio")
+              )
+            ]
+          )
           :
-          [
-            Text('Hola')
-          ] ,
+          
+            ListView.builder(
+              itemCount: historial.length,
+              itemBuilder: (context, index) async {
+                final prestamo = historial[index];
+                final sede = obtenerEspacio(prestamo.espacioId);
+                final user = await obtenerUsuario(prestamo.usuarioId);
+
+              }
+            ),
         ),
       ),
     );
