@@ -25,3 +25,8 @@ const getHistorialById = async(req, res) => {
         res.status(500).json({ mensaje: 'Error al obtener historial' }); 
     } 
 }
+
+module.exports = {
+    getHistorial,
+    getHistorialById,
+}
