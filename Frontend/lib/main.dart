@@ -18,7 +18,7 @@ import 'pages/pantalla_404.dart';
 import 'models/users_model.dart';
 
 // URL
-const String url = "http://ec2-18-216-156-47.us-east-2.compute.amazonaws.com:3000/";
+const String url = "http://ec2-18-216-156-47.us-east-2.compute.amazonaws.com:3000";
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
