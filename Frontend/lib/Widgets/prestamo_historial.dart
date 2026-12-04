@@ -3,6 +3,8 @@ import 'package:proyectofinal_reservaciondeespacios/models/loan_model.dart';
 import 'package:proyectofinal_reservaciondeespacios/models/space_model.dart';
 import 'package:proyectofinal_reservaciondeespacios/models/users_model.dart';
 
+import 'map_widget.dart';
+
 class PrestamoHistorial extends StatelessWidget {
   final Prestamo prestamo;
   final Espacio sede;
@@ -83,7 +85,7 @@ class PrestamoHistorial extends StatelessWidget {
                       )),
                     ],
                   )),
-                  // Expanded(child: ConstrainedBox(constraints: BoxConstraints(maxHeight: 200), child: MapScreen(latitud: sede.longitud, longitud: sede.latitud),))
+                  Expanded(child: ConstrainedBox(constraints: BoxConstraints(maxHeight: 200), child: MapScreen(latitud: sede.longitud, longitud: sede.latitud),))
                 ],
               )
             ),

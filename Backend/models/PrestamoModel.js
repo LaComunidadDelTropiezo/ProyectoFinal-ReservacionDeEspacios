@@ -1,5 +1,10 @@
 const connection = require("../db/conexion.js");
 
+const trancisiones = {
+  Finalizado: ["En proceso"],
+  Cancelado: ["Pendiente", "Aceptado", "En Proceso"]
+};
+
 async function findPrestamoById(idPrestamo){
     try{
         const [rows] = await connection.query(
@@ -52,6 +57,19 @@ async function findPrestamoByIdUser(id){
     }
 };
 
+async function updateEstado(id, estado){
+
+    const estadoPermitido = trancisiones[estado];
+    if (!estadoPermitido) throw new Error(`Estado no valido: ${estado}`);
+
+    const [result] = await connection.query(
+        "UPDATE prestamo SET estado = ? WHERE idPrestamo = ? AND estado IN (?)",
+        [estado, id, estadoPermitido]
+    )
+
+    return result.affectedRows > 0;
+}
+
 async function getAllPrestamos() {
     try {
         const [rows] = await connection.query("SELECT * FROM prestamo");
@@ -92,5 +110,6 @@ module.exports = {
     getAllPrestamos,
     insertPrestamo,
     updatePrestamo,
+    updateEstado,
     deletePrestamo
 }

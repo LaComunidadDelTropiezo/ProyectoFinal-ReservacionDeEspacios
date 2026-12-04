@@ -5,6 +5,7 @@ const cors = require('cors');
 const authRoutes = require('./routes/auth.routas.js');
 const espacioRoutes = require('./routes/espacio.routes.js');
 const prestamoRoutes = require('./routes/prestamo.routes.js');
+const historialRoutes = require('./routes/historial.routes.js');
 const pool = require('./db/conexion');
 const path = require('path');
 const app = express();
@@ -22,6 +23,7 @@ app.get('/', (req, res) => {
 app.use('/api/usuarios', authRoutes);
 app.use('/api/espacios', espacioRoutes);
 app.use('/api/prestamos', prestamoRoutes);
+app.use('/api/historial', historialRoutes);
 //app.use('/api/', routes);
 
 async function testConnection() {

@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:proyectofinal_reservaciondeespacios/API/user_calls.dart';
-import 'pantalla_nueva.dart';
 
 class PantallaPrincipal extends StatefulWidget {
   final UserCalls auth = UserCalls();
@@ -8,10 +7,10 @@ class PantallaPrincipal extends StatefulWidget {
   PantallaPrincipal({super.key});
 
   @override
-  State<PantallaPrincipal> createState() => _PantallaPrincipalState();
+  State<PantallaPrincipal> createState() => PantallaPrincipalState();
 }
 
-class _PantallaPrincipalState extends State<PantallaPrincipal> {
+class PantallaPrincipalState extends State<PantallaPrincipal> {
   bool esAdmin = false;
 
   @override
@@ -21,7 +20,13 @@ class _PantallaPrincipalState extends State<PantallaPrincipal> {
   }
 
   void checkAdmin() async {
-    bool check = await widget.auth.esAdmin();
+    bool check = false;
+
+    try{
+      check = await widget.auth.esAdmin();
+    } catch (e) {
+      check = false;
+    }
 
     setState(() {
       esAdmin = check;
@@ -35,7 +40,7 @@ class _PantallaPrincipalState extends State<PantallaPrincipal> {
       height: double.infinity,
       decoration: const BoxDecoration(
         image: DecorationImage(
-          image: AssetImage(''),
+          image: AssetImage('assets/fondo.jpg'),
           fit: BoxFit.cover,
         ),
       ),
@@ -55,10 +60,42 @@ class _PantallaPrincipalState extends State<PantallaPrincipal> {
           mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Image.asset(
-              '',
-              width: 700,
-              fit: BoxFit.contain,
+            Stack(
+              alignment: Alignment.center,
+              children: [
+                // Contorno negro
+                Icon(
+                  Icons.location_city_rounded,
+                  size: 200,
+                  color: Colors.black,
+                ),
+                // Icono principal
+                Icon(
+                  Icons.location_city_rounded,
+                  size: 190,
+                  color: Colors.blue,
+                ),
+              ],
+            ),
+            
+            Stack(
+              alignment: Alignment.center,
+              children: [
+                Container(
+                  width: 500,
+                  height: 50,
+                  color: Colors.blue,
+                ),
+                Text(
+                  ' RESERVAULAS ',
+                  style: TextStyle(
+                    fontSize: 50,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.black
+                  ),
+                ),
+                
+              ],
             ),
 
             const SizedBox(height: 30),
