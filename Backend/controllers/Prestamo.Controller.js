@@ -1,5 +1,8 @@
 //Rutas
 const PrestamosModel = require("../models/PrestamoModel.js");
+const HistorialModel = require("../models/HistorialModel.js");
+
+const Estados_Finales = ["Finalizado", "Cancelado"];
 
 // GET
 const getPrestamos = async (req, res) => {
@@ -66,6 +69,7 @@ const postPrestamo = async (req, res) => {
   try {
     const usuarios_idUsuarios = req.user.id;
     const { codigo, estado, fechaInicio, fechaFin, horarioInicio, horarioFin, espacio_idEspacio, cantidad_personas } = req.body; 
+    console.log(codigo)
 
     if (!usuarios_idUsuarios || !codigo || !estado || !fechaInicio || !fechaFin || !horarioInicio || !horarioFin || !espacio_idEspacio || !cantidad_personas ){
       console.log(codigo, estado, fechaInicio, fechaFin, horarioInicio, horarioFin, espacio_idEspacio, usuarios_idUsuarios);
@@ -73,7 +77,7 @@ const postPrestamo = async (req, res) => {
     }
     
     prestamoExistente = PrestamosModel.findPrestamoByHourAndDate(fechaInicio, fechaFin, horarioInicio, horarioFin);
-    print(prestamoExistente);
+    console.log(prestamoExistente);
     if(prestamoExistente.estado == "En proceso"){
       console.log(codigo, estado, fechaInicio, fechaFin, horarioInicio, horarioFin, espacio_idEspacio, usuarios_idUsuarios);
       return res.status(400).json({ mensaje: 'Este horario ya tiene un prestamo activo' });
@@ -89,6 +93,29 @@ const postPrestamo = async (req, res) => {
     res.status(500).json({ mensaje: 'Error al agregar prestamo' }); 
   } 
 }; 
+
+const archivarPrestamo = async (req, res) => {
+  const {id} = req.params;
+  const {estado} = req.body;
+  try {
+
+    if (!Estados_Finales.includes(estado)){
+      return res.status(400).json({message: "Estado invalido!"})
+    }
+
+    const actualizado = await PrestamosModel.updateEstado(id, estado);
+    if(!actualizado){
+      return res.status(409).json({
+        message: "El prestamo no existe o su estado actual no permite ese cambio!"
+      });
+    }
+    const idHistorial = await HistorialModel.postHistorial(id);
+    res.status(201).json({message: "Prestamo archivado con exito", idHistorial});
+  } catch (error) {
+    console.error('Error al completarElPrestamo:', error); 
+    res.status(500).json({ message: 'Error al archivar el prestamo' });
+  }
+}
 
 const updatePrestamo = async (req, res) => {
   console.log("** ENTRAR UPDATE **");
@@ -138,5 +165,6 @@ module.exports = {
     getPrestamos,
     postPrestamo,
     updatePrestamo,
+    archivarPrestamo,
     deletePrestamo
 }

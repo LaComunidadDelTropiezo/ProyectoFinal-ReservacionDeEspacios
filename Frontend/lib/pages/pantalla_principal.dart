@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:proyectofinal_reservaciondeespacios/API/user_calls.dart';
-import 'pantalla_nueva.dart';
 
 class PantallaPrincipal extends StatefulWidget {
   final UserCalls auth = UserCalls();
@@ -8,10 +7,10 @@ class PantallaPrincipal extends StatefulWidget {
   PantallaPrincipal({super.key});
 
   @override
-  State<PantallaPrincipal> createState() => _PantallaPrincipalState();
+  State<PantallaPrincipal> createState() => PantallaPrincipalState();
 }
 
-class _PantallaPrincipalState extends State<PantallaPrincipal> {
+class PantallaPrincipalState extends State<PantallaPrincipal> {
   bool esAdmin = false;
 
   @override
@@ -21,7 +20,13 @@ class _PantallaPrincipalState extends State<PantallaPrincipal> {
   }
 
   void checkAdmin() async {
-    bool check = await widget.auth.esAdmin();
+    bool check = false;
+
+    try{
+      check = await widget.auth.esAdmin();
+    } catch (e) {
+      check = false;
+    }
 
     setState(() {
       esAdmin = check;

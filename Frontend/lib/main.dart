@@ -48,6 +48,7 @@ class PersistentAppBar extends StatefulWidget {
 }
 
 class _PersistentAppBarState extends State<PersistentAppBar> {
+  final GlobalKey<PantallaPrincipalState> _pantallaPrincipal = GlobalKey<PantallaPrincipalState>();
   final UserCalls auth = UserCalls();
   bool sesionActiva = false;
   String nombreUser = "";
@@ -88,6 +89,8 @@ class _PersistentAppBarState extends State<PersistentAppBar> {
         }
       }) 
     );
+
+    _pantallaPrincipal.currentState?.checkAdmin();
   }
 
   void sessionStop() async {
