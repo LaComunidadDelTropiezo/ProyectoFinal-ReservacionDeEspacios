@@ -81,7 +81,7 @@ async function login(req, res) {
     }
 
     const userCorreo = await findUserByEmail(user);
-    const userName = await findUserByName(user);
+    const userName = await findUserByFirstName(user);
 
     if (!userCorreo && !userName) {
       return res.status(400).json({ msg: "Credenciales incorrectas" });
@@ -192,6 +192,7 @@ async function datosUsuario(req, res) {
     res.json({
       msg: "Información encontrada",
       usuario: {
+        id: usuario.id,
         nombre: usuario.nombre,
         apellidos: usuario.apellidos,
         email: usuario.email,

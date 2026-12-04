@@ -73,7 +73,7 @@ const postPrestamo = async (req, res) => {
     }
     
     prestamoExistente = PrestamosModel.findPrestamoByHourAndDate(fechaInicio, fechaFin, horarioInicio, horarioFin);
-    print(prestamoExistente);
+    console.log(prestamoExistente);
     if(prestamoExistente.estado == "En proceso"){
       console.log(codigo, estado, fechaInicio, fechaFin, horarioInicio, horarioFin, espacio_idEspacio, usuarios_idUsuarios);
       return res.status(400).json({ mensaje: 'Este horario ya tiene un prestamo activo' });
