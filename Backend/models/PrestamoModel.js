@@ -2,7 +2,7 @@ const connection = require("../db/conexion.js");
 
 const trancisiones = {
   Finalizado: ["En proceso"],
-  Cancelado: ["Pendiente", "Aceptado", "En Proceso"]
+  Cancelado: ["Pendiente", "Cancelado", "En Atención"]
 };
 
 async function findPrestamoById(idPrestamo){

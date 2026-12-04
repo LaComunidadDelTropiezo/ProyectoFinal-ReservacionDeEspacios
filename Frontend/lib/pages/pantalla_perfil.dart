@@ -452,9 +452,9 @@ class _UserPageState extends State<UserPage> {
     final confirmar = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text("Eliminar reservación"),
+        title: const Text("Cancelar reservación"),
         content: Text(
-          "¿Seguro que deseas eliminar la reservación ${prestamo.codigo}?",
+          "¿Seguro que deseas cancelar la reservación ${prestamo.codigo}?",
         ),
         actions: [
           TextButton(
@@ -463,11 +463,11 @@ class _UserPageState extends State<UserPage> {
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.red,
+              backgroundColor: Theme.of(context).colorScheme.error,
               foregroundColor: Colors.white,
             ),
             onPressed: () => Navigator.pop(dialogContext, true),
-            child: const Text("Eliminar"),
+            child: const Text("Cancelar"),
           ),
         ],
       ),
@@ -476,25 +476,24 @@ class _UserPageState extends State<UserPage> {
     if (confirmar != true) return;
 
     try {
+      prestamo.setEstado("cancelado");
       // La eliminación se realiza mediante el método
       // existente en API/loan_calls.dart.
-      final eliminadoCorrectamente = await loanCalls.eliminarPrestamo(
-        prestamo.idPrestamo,
-      );
+      final eliminadoCorrectamente = await loanCalls.actualizarPrestamo(prestamo);
 
       if (!eliminadoCorrectamente) {
-        throw Exception("El servidor no confirmó la eliminación.");
+        throw Exception("El servidor no confirmó la Cancelación.");
       }
 
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text("Reservación eliminada correctamente.")),
+        const SnackBar(content: Text("Reservación cancelada correctamente.")),
       );
       await cargarPrestamos();
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text("No se pudo eliminar la reservación: $e")),
+        SnackBar(content: Text("No se pudo cancelar la reservación: $e")),
       );
     }
   }

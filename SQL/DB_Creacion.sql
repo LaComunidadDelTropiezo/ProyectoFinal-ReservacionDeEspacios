@@ -61,7 +61,7 @@ DROP TABLE IF EXISTS `prestamo`;
 CREATE TABLE `prestamo` (
   `idPrestamo` int NOT NULL AUTO_INCREMENT,
   `codigo` varchar(10) NOT NULL,
-  `estado` enum('Pendiente','Aceptado','En proceso','Finalizado') NOT NULL,
+  `estado` enum('Pendiente','Cancelado','En atención','Finalizado') NOT NULL,
   `fechaInicio` date NOT NULL,
   `fechaFin` date NOT NULL,
   `horarioInicio` time DEFAULT '00:00:00',
@@ -82,7 +82,7 @@ DROP TABLE IF EXISTS `historial`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `historial` (
-  `idhistorial` int NOT NULL,
+  `idhistorial` INT NOT NULL AUTO_INCREMENT,
   `prestamo_idPrestamo` int NOT NULL,
   `archivado_en` date DEFAULT NULL,
   PRIMARY KEY (`idhistorial`),

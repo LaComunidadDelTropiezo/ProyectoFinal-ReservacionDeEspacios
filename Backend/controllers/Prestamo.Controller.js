@@ -2,7 +2,10 @@
 const PrestamosModel = require("../models/PrestamoModel.js");
 const HistorialModel = require("../models/HistorialModel.js");
 
-const Estados_Finales = ["Finalizado", "Cancelado"];
+const transiciones = {
+  Finalizado: ["En proceso"],
+  Cancelado: ["Pendiente", "Aceptado", "En Proceso"]
+};
 
 // GET
 const getPrestamos = async (req, res) => {
@@ -76,9 +79,9 @@ const postPrestamo = async (req, res) => {
       return res.status(400).json({ mensaje: 'Faltan datos obligatorios' });
     }
     
-    prestamoExistente = PrestamosModel.findPrestamoByHourAndDate(fechaInicio, fechaFin, horarioInicio, horarioFin);
+    const prestamoExistente = await PrestamosModel.findPrestamoByHourAndDate(fechaInicio, fechaFin, horarioInicio, horarioFin, espacio_idEspacio);
     console.log(prestamoExistente);
-    if(prestamoExistente.estado == "En proceso"){
+    if(prestamoExistente && (prestamoExistente.estado == "en atencion" || prestamoExistente.estado == "en atención")){
       console.log(codigo, estado, fechaInicio, fechaFin, horarioInicio, horarioFin, espacio_idEspacio, usuarios_idUsuarios);
       return res.status(400).json({ mensaje: 'Este horario ya tiene un prestamo activo' });
     }
@@ -98,19 +101,29 @@ const archivarPrestamo = async (req, res) => {
   const {id} = req.params;
   const {estado} = req.body;
   try {
-
-    if (!Estados_Finales.includes(estado)){
+    if (!transiciones[Object.keys(transiciones).find(
+      e => e.toLowerCase() === estado?.toLowerCase().trim()
+    )]) {
       return res.status(400).json({message: "Estado invalido!"})
     }
 
-    const actualizado = await PrestamosModel.updateEstado(id, estado);
+    const estadoModelo = Object.keys(transiciones).find(
+      e => e.toLowerCase() === estado.toLowerCase().trim()
+    );
+
+    const actualizado = await PrestamosModel.updateEstado(id, estadoModelo);
     if(!actualizado){
       return res.status(409).json({
         message: "El prestamo no existe o su estado actual no permite ese cambio!"
       });
     }
+    
     const idHistorial = await HistorialModel.postHistorial(id);
-    res.status(201).json({message: "Prestamo archivado con exito", idHistorial});
+    res.status(201).json({
+      message: "Prestamo archivado con exito",
+      estado: estadoModelo.toLowerCase(),
+      idHistorial
+    });
   } catch (error) {
     console.error('Error al completarElPrestamo:', error); 
     res.status(500).json({ message: 'Error al archivar el prestamo' });
@@ -129,10 +142,25 @@ const updatePrestamo = async (req, res) => {
       return res.status(400).json({ mensaje: 'Faltan datos obligatorios' });
     }
     
-    const filas = await PrestamosModel.updatePrestamo(codigo, estado, fechaInicio, fechaFin, horarioInicio, horarioFin, espacio_idEspacio, usuarios_idUsuarios,cantidad_personas, id); 
+    const estadoModelo = Object.keys(transiciones).find(
+      e => e.toLowerCase() === estado.toLowerCase().trim()
+    ) || estado;
+
+    const filas = await PrestamosModel.updatePrestamo(
+      codigo, estadoModelo, fechaInicio, fechaFin,
+      horarioInicio, horarioFin, espacio_idEspacio,
+      usuarios_idUsuarios, cantidad_personas, id
+    );
     if (filas === 0) {
       console.log('Prestamo no encontrado');
       return res.status(404).json({ mensaje: 'Prestamo no encontrado' });
+    }
+
+    const historia = await HistorialModel.postHistorial(id);
+    if (!historia) {
+      console.log('Historial no actualizado');
+    } else {
+      console.log('Agregado a historial: ' + id);
     }
  
     res.json({ mensaje: 'Prestamo actualizado correctamente' }); 

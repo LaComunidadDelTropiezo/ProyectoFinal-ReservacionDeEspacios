@@ -94,6 +94,28 @@ class LoanCalls {
     }
   }
 
+  Future<List<Prestamo>> obtenerHistorialPrestamos() async{
+    final token = await secureStorage.read(key: 'jwt');
+    if (token == null){
+      throw Exception('No hay una sesión iniciada');
+    }
+    final res = await http.get(
+      Uri.parse('$url/api/historial/obtenerHistorial'),
+      headers: {
+        'Authorization': 'Bearer $token'
+      }
+    );
+
+    if(res.statusCode == 200){
+      final data = jsonDecode(res.body);
+      return (data as List).map((p) => Prestamo.fromJson(p)).toList();
+    }
+    else{
+      final data = jsonDecode(res.body);
+      throw Exception(data['mensaje'] ?? 'Error al obtener prestamos');
+    }
+  }
+
   Future<int> guardarPrestamo(Prestamo prestamo) async {
     final token = await secureStorage.read(key: 'jwt');
     if (token == null){
@@ -130,12 +152,14 @@ class LoanCalls {
       },
       body: jsonEncode({
         'codigo': prestamo.codigo,
-        'estado': Prestamo.estadoToString(prestamo.estado),
+        'estado': Prestamo.estadoToString(prestamo.estado).toLowerCase().trim(),
         'fechaInicio': prestamo.fechaInicio.toIso8601String().split('T').first,
         'fechaFin': prestamo.fechaFin.toIso8601String().split('T').first,
         'horarioInicio': prestamo.horarioInicio,
         'horarioFin': prestamo.horarioFin,
-        'espacio_idEspacio': prestamo.espacioId
+        'espacio_idEspacio': prestamo.espacioId,
+        'Usuarios_idUsuarios': prestamo.usuarioId,
+        'cantidad_personas': prestamo.participantes
       })
     );
 

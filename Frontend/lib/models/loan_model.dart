@@ -3,7 +3,7 @@ enum EstadoPrestamo { pendiente, enAtencion, finalizado, cancelado }
 class Prestamo {
   final int idPrestamo;
   final String codigo;
-  final EstadoPrestamo estado;
+  EstadoPrestamo estado;
   final DateTime fechaInicio;
   final DateTime fechaFin;
   final String horarioInicio;
@@ -33,13 +33,13 @@ class Prestamo {
   static String estadoToString(EstadoPrestamo estado){
     switch(estado){
       case EstadoPrestamo.pendiente:
-        return 'Pendiente';
+        return 'pendiente';
       case EstadoPrestamo.enAtencion:
-        return 'En atención';
+        return 'en atención';
       case EstadoPrestamo.finalizado:
-        return 'Finalizado';
+        return 'finalizado';
       case EstadoPrestamo.cancelado:
-        return 'Cancelado';
+        return 'cancelado';
     }
   }
 
@@ -58,6 +58,25 @@ class Prestamo {
     }
   }
 
+  void setEstado(String est){
+    switch(est.toLowerCase()){
+      case 'pendiente':
+        estado = EstadoPrestamo.pendiente;
+        break;
+      case 'en atención':
+        estado = EstadoPrestamo.enAtencion;
+        break;
+      case 'finalizado':
+        estado = EstadoPrestamo.finalizado;
+        break;
+      case 'cancelado':
+       estado = EstadoPrestamo.cancelado;
+       break;
+      default:
+        estado = EstadoPrestamo.pendiente;
+    }
+  }
+
   // De Prestamo a Mapa
   Map<String, dynamic> toJson() => {
     'idPrestamo': idPrestamo,
@@ -69,7 +88,7 @@ class Prestamo {
     'horarioFin': horarioFin,
     'cantidad_personas': participantes,
     'espacio_idEspacio': espacioId,
-    'Usuarios_idUsuarios': usuarioId
+    'usuarios_idUsuarios': usuarioId
   };
 
   // De Mapa a Prestamo
@@ -80,19 +99,21 @@ class Prestamo {
     // Conseguir sede
     //Espacio sede;
 
+    print(data);
+
     return Prestamo(
-      idPrestamo: int.tryParse(['idPrestamo'].toString()) ?? 0,
+      idPrestamo: int.tryParse(data['idPrestamo'].toString()) ?? 0,
       codigo: data['codigo']?.toString() ?? '',
-      estado: estadoFromString(data['estado'] as String),
+      estado: estadoFromString(data['estado'].toString()),
       //nombre: data['nombre'] as String,
       //sede: sede,
       fechaInicio: DateTime.parse(data['fechaInicio'].toString()),
       fechaFin: DateTime.parse(data['fechaFin'].toString()),
       horarioInicio: data['horarioInicio']?.toString() ?? '',
       horarioFin: data['horarioFin']?.toString() ?? '',
-      espacioId: int.tryParse(data['Espacio_idEspacio'].toString()) ?? 0,
+      espacioId: int.tryParse((data['Espacio_idEspacio'] ?? data['espacio_idEspacio']).toString()) ?? 0,
       usuarioId: int.tryParse(data['Usuarios_idUsuarios'].toString()) ?? 0,
-      participantes: int.tryParse(data['participantes'].toString()) ?? 0,
+      participantes: int.tryParse(data['cantidad_personas'].toString()) ?? 0,
     );
   }
 }

@@ -107,7 +107,7 @@ async function login(req, res) {
       msg: "Login exitoso",
       token,
       usuario: {
-        // user: usuario.user,
+        id: usuario.id,
         nombre: usuario.nombre,
         apellidos: usuario.apellidos,
         email: usuario.email,

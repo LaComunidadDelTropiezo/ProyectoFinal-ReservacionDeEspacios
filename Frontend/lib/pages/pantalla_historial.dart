@@ -24,9 +24,9 @@ class _PantallaHistorialState extends State<PantallaHistorial> {
   bool _loading = true;
   String? _errorMessage;
 
-  late List<Prestamo> historial;
-  late List<Usuario> histUsuarios;
-  late List<Espacio> histEspacio;
+  late List<Prestamo> historial = [];
+  late List<Usuario> histUsuarios = [];
+  late List<Espacio> histEspacio = [];
 
   void comprobarAcceso() async {
     bool acceso = false;
@@ -53,22 +53,29 @@ class _PantallaHistorialState extends State<PantallaHistorial> {
   Future<void> obtenerHistorial() async {
     setState(() {
       _loading = true;
+      histUsuarios = [];
+      histEspacio = [];
     });
 
     try {
-      final histCall = await widget.loanService.obtenerPrestamos();
-      setState(() {
-        historial = histCall.where((p) => p.estado == EstadoPrestamo.finalizado || p.estado == EstadoPrestamo.cancelado).toList();
-         _errorMessage = null;
-      });
+      final histCall = await widget.loanService.obtenerHistorialPrestamos();
 
-      for(Prestamo data in historial){
+      historial = histCall;
+
+      for (Prestamo data in historial) {
         histUsuarios.add(await obtenerUsuario(data.usuarioId));
         histEspacio.add(await obtenerEspacio(data.espacioId));
       }
-    } catch (e) {
+
       setState(() {
-        _errorMessage = "Problema al cargar prestamos.";
+        _errorMessage = null;
+      });
+
+    } catch (e) {
+      debugPrint("ERROR AL CARGAR HISTORIAL: $e");
+
+      setState(() {
+        _errorMessage = "Problema al cargar prestamos: $e";
       });
     }
 
@@ -159,16 +166,21 @@ class _PantallaHistorialState extends State<PantallaHistorial> {
                 ),
                 Text("Historial", style: Theme.of(context).textTheme.displayLarge),
                 historial.isNotEmpty ?
-                ListView.builder(
-                  shrinkWrap: true,
-                  itemCount: historial.length,
-                  itemBuilder: (context, index) {
-                    final prestamo = historial[index];
-                    final sede = histEspacio[index];
-                    final user = histUsuarios[index];
+                Expanded(
+                  child: ListView.builder(
+                    itemCount: historial.length,
+                    itemBuilder: (context, index) {
+                      final prestamo = historial[index];
+                      final sede = histEspacio[index];
+                      final user = histUsuarios[index];
 
-                    return PrestamoHistorial( user: user, sede: sede, prestamo: prestamo,);
-                  }
+                      return PrestamoHistorial(
+                        user: user,
+                        sede: sede,
+                        prestamo: prestamo,
+                      );
+                    },
+                  ),
                 )
                 :
                 Card(
