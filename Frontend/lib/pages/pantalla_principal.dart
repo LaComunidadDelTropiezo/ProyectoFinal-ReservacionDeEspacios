@@ -82,7 +82,7 @@ class _PantallaPrincipalState extends State<PantallaPrincipal> {
                   color: Colors.blue,
                 ),
                 Text(
-                  'RESERVAULAS',
+                  ' RESERVAULAS ',
                   style: TextStyle(
                     fontSize: 50,
                     fontWeight: FontWeight.bold,
