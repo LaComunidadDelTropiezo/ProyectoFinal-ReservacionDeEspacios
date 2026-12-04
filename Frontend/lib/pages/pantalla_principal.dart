@@ -40,7 +40,7 @@ class PantallaPrincipalState extends State<PantallaPrincipal> {
       height: double.infinity,
       decoration: const BoxDecoration(
         image: DecorationImage(
-          image: AssetImage(''),
+          image: AssetImage('assets/fondo.jpg'),
           fit: BoxFit.cover,
         ),
       ),
@@ -60,10 +60,42 @@ class PantallaPrincipalState extends State<PantallaPrincipal> {
           mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Image.asset(
-              '',
-              width: 700,
-              fit: BoxFit.contain,
+            Stack(
+              alignment: Alignment.center,
+              children: [
+                // Contorno negro
+                Icon(
+                  Icons.location_city_rounded,
+                  size: 200,
+                  color: Colors.black,
+                ),
+                // Icono principal
+                Icon(
+                  Icons.location_city_rounded,
+                  size: 190,
+                  color: Colors.blue,
+                ),
+              ],
+            ),
+            
+            Stack(
+              alignment: Alignment.center,
+              children: [
+                Container(
+                  width: 500,
+                  height: 50,
+                  color: Colors.blue,
+                ),
+                Text(
+                  ' RESERVAULAS ',
+                  style: TextStyle(
+                    fontSize: 50,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.black
+                  ),
+                ),
+                
+              ],
             ),
 
             const SizedBox(height: 30),
