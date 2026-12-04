@@ -1,7 +1,10 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:file_picker/file_picker.dart';
-import 'package:proyectofinal_reservaciondeespacios/main.dart' show UsuarioController, url;
+import 'package:proyectofinal_reservaciondeespacios/main.dart'
+    show UsuarioController, url;
 import 'package:proyectofinal_reservaciondeespacios/models/users_model.dart';
+
 import '../API/user_calls.dart';
 import '../API/loan_calls.dart';
 import '../API/space_calls.dart';
@@ -176,7 +179,13 @@ class _UserPageState extends State<UserPage> {
 
   DateTime _combinarFechaHora(DateTime fecha, String hora) {
     final parsed = _parsearHora(hora);
-    return DateTime(fecha.year, fecha.month, fecha.day, parsed.hour, parsed.minute);
+    return DateTime(
+      fecha.year,
+      fecha.month,
+      fecha.day,
+      parsed.hour,
+      parsed.minute,
+    );
   }
 
   String _nombreEspacio(int id) {
@@ -186,7 +195,7 @@ class _UserPageState extends State<UserPage> {
   }
 
   Future<void> _modificarPrestamo(Prestamo prestamo) async {
-    final codigoController = TextEditingController(text: prestamo.codigo);
+    final participantesControlles = TextEditingController(text: prestamo.participantes.toString());
 
     DateTime fechaInicio = prestamo.fechaInicio;
     DateTime fechaFin = prestamo.fechaFin;
@@ -208,16 +217,8 @@ class _UserPageState extends State<UserPage> {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      TextField(
-                        controller: codigoController,
-                        decoration: const InputDecoration(
-                          labelText: "Código",
-                          border: OutlineInputBorder(),
-                        ),
-                      ),
-                      const SizedBox(height: 12),
                       DropdownButtonFormField<EstadoPrestamo>(
-                        value: estado,
+                        initialValue: estado,
                         decoration: const InputDecoration(
                           labelText: "Estado",
                           border: OutlineInputBorder(),
@@ -244,7 +245,7 @@ class _UserPageState extends State<UserPage> {
                         )
                       else
                         DropdownButtonFormField<int>(
-                          value: espacios.any((e) => e.id == espacioId)
+                          initialValue: espacios.any((e) => e.id == espacioId)
                               ? espacioId
                               : null,
                           decoration: const InputDecoration(
@@ -328,6 +329,18 @@ class _UserPageState extends State<UserPage> {
                           }
                         },
                       ),
+                      const SizedBox(height: 12,),
+                      TextField(
+                        controller: participantesControlles,
+                        decoration: InputDecoration(
+                          labelText: "Participantes: ${prestamo.participantes}",
+                          border: OutlineInputBorder()
+                        ),
+                        keyboardType: TextInputType.number,
+                        inputFormatters: <TextInputFormatter>[
+                          FilteringTextInputFormatter.digitsOnly,
+                        ], // Only numbers can be entered
+                      ),
                     ],
                   ),
                 ),
@@ -339,11 +352,18 @@ class _UserPageState extends State<UserPage> {
                 ),
                 ElevatedButton(
                   onPressed: () async {
-                    final codigo = codigoController.text.trim();
+                    final participantes = int.tryParse(participantesControlles.text.trim()) ?? -1;
 
-                    if (codigo.isEmpty) {
+                    if (participantes > espacios[espacioId].capacidad) {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text("Ingresa un código.")),
+                        const SnackBar(content: Text("Participantes no puede ser mayor a capacidad")),
+                      );
+                      return;
+                    }
+
+                    if (participantes < 0) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(content: Text("Participantes no puede ser menor a cero")),
                       );
                       return;
                     }
@@ -376,7 +396,7 @@ class _UserPageState extends State<UserPage> {
 
                     final actualizado = Prestamo(
                       idPrestamo: prestamo.idPrestamo,
-                      codigo: codigo,
+                      codigo: prestamo.codigo,
                       estado: estado,
                       fechaInicio: fechaInicio,
                       fechaFin: fechaFin,
@@ -384,23 +404,28 @@ class _UserPageState extends State<UserPage> {
                       horarioFin: _formatearHora(horaFin),
                       espacioId: espacioId,
                       usuarioId: prestamo.usuarioId,
+                      participantes: participantes,
                     );
 
                     try {
                       // La actualización se realiza mediante el método
                       // existente en API/loan_calls.dart.
-                      final actualizadoCorrectamente =
-                          await loanCalls.actualizarPrestamo(actualizado);
+                      final actualizadoCorrectamente = await loanCalls
+                          .actualizarPrestamo(actualizado);
 
                       if (!actualizadoCorrectamente) {
-                        throw Exception("El servidor no confirmó la actualización.");
+                        throw Exception(
+                          "El servidor no confirmó la actualización.",
+                        );
                       }
 
                       if (!mounted) return;
                       Navigator.pop(dialogContext);
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
-                          content: Text("Reservación modificada correctamente."),
+                          content: Text(
+                            "Reservación modificada correctamente.",
+                          ),
                         ),
                       );
                       await cargarPrestamos();
@@ -420,7 +445,7 @@ class _UserPageState extends State<UserPage> {
       },
     );
 
-    codigoController.dispose();
+    participantesControlles.dispose();
   }
 
   Future<void> _eliminarPrestamo(Prestamo prestamo) async {
@@ -453,8 +478,9 @@ class _UserPageState extends State<UserPage> {
     try {
       // La eliminación se realiza mediante el método
       // existente en API/loan_calls.dart.
-      final eliminadoCorrectamente =
-          await loanCalls.eliminarPrestamo(prestamo.idPrestamo);
+      final eliminadoCorrectamente = await loanCalls.eliminarPrestamo(
+        prestamo.idPrestamo,
+      );
 
       if (!eliminadoCorrectamente) {
         throw Exception("El servidor no confirmó la eliminación.");
@@ -518,9 +544,7 @@ class _UserPageState extends State<UserPage> {
                     ),
                     const SizedBox(height: 5),
                     Text("Código: ${prestamo.codigo}"),
-                    Text(
-                      "Estado: ${Prestamo.estadoToString(prestamo.estado)}",
-                    ),
+                    Text("Estado: ${Prestamo.estadoToString(prestamo.estado)}"),
                     Text(
                       "Fecha: ${_formatearFecha(prestamo.fechaInicio)} - "
                       "${_formatearFecha(prestamo.fechaFin)}",
@@ -567,69 +591,65 @@ class _UserPageState extends State<UserPage> {
         child: _loading
             ? const Center(child: CircularProgressIndicator())
             : _errorMessage != null
-                ? Text(_errorMessage!)
-                : ConstrainedBox(
-                    constraints:
-                        BoxConstraints.expand(width: double.maxFinite),
-                    child: SingleChildScrollView(
-                      child: Column(
-                        spacing: 5.0,
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            "Hola ${userData!.nombre} ${userData!.apellidos}",
-                            style: Theme.of(context).textTheme.displayLarge,
-                          ),
-                          RichText(
-                            textScaler: TextScaler.linear(1.5),
-                            text: TextSpan(
-                              children: [
-                                TextSpan(
-                                  text: "Correo: ",
-                                  style: TextStyle(fontWeight: FontWeight.bold),
-                                ),
-                                TextSpan(text: userData!.email),
-                              ],
-                            ),
-                          ),
-                          SizedBox(height: 8),
-                          imageURL != null
-                              ? CircleAvatar(
-                                  backgroundImage: NetworkImage(imageURL!),
-                                  radius: 150,
-                                )
-                              : CircleAvatar(
-                                  backgroundColor:
-                                      Theme.of(context).primaryColor,
-                                  radius: 150,
-                                  child: Text(
-                                    userData!.nombre.isNotEmpty
-                                        ? userData!.nombre.substring(0, 1)
-                                        : "?",
-                                    style: TextStyle(
-                                      color: Theme.of(context)
-                                          .colorScheme
-                                          .surface,
-                                      fontSize: 150,
-                                    ),
-                                  ),
-                                ),
-                          ElevatedButton(
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: Theme.of(context)
-                                  .colorScheme
-                                  .primaryContainer,
-                            ),
-                            onPressed: uploadNewImage,
-                            child: Text("Escoger imagen"),
-                          ),
-                          const SizedBox(height: 24),
-                          _construirReservaciones(),
-                        ],
+            ? Text(_errorMessage!)
+            : ConstrainedBox(
+                constraints: BoxConstraints.expand(width: double.maxFinite),
+                child: SingleChildScrollView(
+                  child: Column(
+                    spacing: 5.0,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        "Hola ${userData!.nombre} ${userData!.apellidos}",
+                        style: Theme.of(context).textTheme.displayLarge,
                       ),
-                    ),
+                      RichText(
+                        textScaler: TextScaler.linear(1.5),
+                        text: TextSpan(
+                          children: [
+                            TextSpan(
+                              text: "Correo: ",
+                              style: TextStyle(fontWeight: FontWeight.bold),
+                            ),
+                            TextSpan(text: userData!.email),
+                          ],
+                        ),
+                      ),
+                      SizedBox(height: 8),
+                      imageURL != null
+                          ? CircleAvatar(
+                              backgroundImage: NetworkImage(imageURL!),
+                              radius: 150,
+                            )
+                          : CircleAvatar(
+                              backgroundColor: Theme.of(context).primaryColor,
+                              radius: 150,
+                              child: Text(
+                                userData!.nombre.isNotEmpty
+                                    ? userData!.nombre.substring(0, 1)
+                                    : "?",
+                                style: TextStyle(
+                                  color: Theme.of(context).colorScheme.surface,
+                                  fontSize: 150,
+                                ),
+                              ),
+                            ),
+                      ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Theme.of(context)
+                              .colorScheme
+                              .primaryContainer,
+                        ),
+                        onPressed: uploadNewImage,
+                        child: Text("Escoger imagen"),
+                      ),
+                      const SizedBox(height: 24),
+                      _construirReservaciones(),
+                    ],
                   ),
+                ),
+              ),
       ),
     );
   }

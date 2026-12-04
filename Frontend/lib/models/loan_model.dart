@@ -63,15 +63,12 @@ class Prestamo {
     'idPrestamo': idPrestamo,
     'codigo': codigo,
     'estado': estadoToString(estado),
-    //'nombre': nombre,
-    //'idEspacio': sede.id,
     'fechaInicio': fechaInicio.toIso8601String().split('T').first,
     'fechaFin': fechaFin.toIso8601String().split('T').first,
     'horarioInicio': horarioInicio,
     'horarioFin': horarioFin,
-    'participantes': participantes,
-    //'estado': estado
-    'Espacio_idEspacio': espacioId,
+    'cantidad_personas': participantes,
+    'espacio_idEspacio': espacioId,
     'Usuarios_idUsuarios': usuarioId
   };
 

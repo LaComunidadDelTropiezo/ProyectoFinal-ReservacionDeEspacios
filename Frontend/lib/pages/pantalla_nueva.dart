@@ -1,4 +1,7 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:proyectofinal_reservaciondeespacios/API/user_calls.dart';
+
 import '../API/loan_calls.dart';
 import '../API/space_calls.dart';
 import '../models/loan_model.dart';
@@ -11,25 +14,27 @@ class PantallaNueva extends StatefulWidget {
   State<PantallaNueva> createState() => _PantallaNuevaState();
 }
 
-class _PantallaNuevaState extends State<PantallaNueva>{
+class _PantallaNuevaState extends State<PantallaNueva> {
   final GlobalKey<FormState> llave = GlobalKey<FormState>();
+  final UserCalls userCalls = UserCalls();
   final SpaceCalls spaceCalls = SpaceCalls();
   final LoanCalls loanCalls = LoanCalls();
 
   List<Espacio> espacios = [];
   Espacio? espacioSeleccionado;
 
+  final participantesControlles = TextEditingController();
   DateTime? fechaInicio;
   DateTime? fechaFin;
   TimeOfDay? horaInicio;
   TimeOfDay? horaFin;
-  
+
   bool cargando = true;
   bool guardando = false;
   String? mensajeError;
 
   @override
-  void initState(){
+  void initState() {
     super.initState();
     cargarEspacios();
   }
@@ -65,106 +70,132 @@ class _PantallaNuevaState extends State<PantallaNueva>{
     return '$dia/$mes/${fecha.year}';
   }
 
-  String horaTexto(TimeOfDay? hora){
+  String horaTexto(TimeOfDay? hora) {
     if (hora == null) return '';
     final h = hora.hour.toString().padLeft(2, '0');
     final m = hora.minute.toString().padLeft(2, '0');
     return '$h:$m';
   }
 
-  Future<void> seleccionarFecha(bool esInicio) async{
+  Future<void> seleccionarFecha(bool esInicio) async {
     final hoy = DateTime.now();
-    final inicial = esInicio ? (fechaInicio ?? hoy) : (fechaFin ?? fechaInicio ?? hoy);
+    final inicial = esInicio
+        ? (fechaInicio ?? hoy)
+        : (fechaFin ?? fechaInicio ?? hoy);
 
     final fecha = await showDatePicker(
       context: context,
       initialDate: inicial,
       firstDate: DateTime(hoy.year, hoy.month, hoy.day),
       lastDate: DateTime(hoy.year + 2),
-      helpText: esInicio ? 'selecciona la fecha inicial' : 'Selecciona la fecha final',
+      helpText: esInicio
+          ? 'selecciona la fecha inicial'
+          : 'Selecciona la fecha final',
       cancelText: 'Cancelar',
       confirmText: 'Aceptar',
     );
 
-    if (fecha ==null || !mounted)  return;
+    if (fecha == null || !mounted) return;
 
     setState(() {
-      if (esInicio){
+      if (esInicio) {
         fechaInicio = fecha;
-        if (fechaFin != null && fechaFin!.isBefore(fecha)){
+        if (fechaFin != null && fechaFin!.isBefore(fecha)) {
           fechaFin = fecha;
         }
-      } else{
+      } else {
         fechaFin = fecha;
       }
     });
   }
 
-  Future<void> seleccionarHora(bool esInicio) async{
+  Future<void> seleccionarHora(bool esInicio) async {
     final hora = await showTimePicker(
       context: context,
-      initialTime: esInicio 
+      initialTime: esInicio
           ? (horaInicio ?? const TimeOfDay(hour: 9, minute: 0))
           : (horaFin ?? const TimeOfDay(hour: 10, minute: 0)),
-      helpText: esInicio ? 'selecciona la hora de inicio' : 'Selecciona la hora de termino',
+      helpText: esInicio
+          ? 'selecciona la hora de inicio'
+          : 'Selecciona la hora de termino',
       cancelText: 'Cancelar',
       confirmText: 'Aceptar',
     );
 
-    if (hora == null || !mounted)  return;
+    if (hora == null || !mounted) return;
 
     setState(() {
-      if (esInicio){
+      if (esInicio) {
         horaInicio = hora;
-      } else{
+      } else {
         horaFin = hora;
       }
     });
   }
 
   int minutos(TimeOfDay hora) => hora.hour * 60 + hora.minute;
-  
-  String? validarFechasYHorario(){
-    if (fechaInicio == null || fechaFin == null){
+
+  String? validarFechasYHorario() {
+    if (fechaInicio == null || fechaFin == null) {
       return 'Selecciona la fecha de inicio y la fecha de termino';
     }
 
-    if ( fechaFin!.isBefore(fechaInicio!)){
+    if (fechaFin!.isBefore(fechaInicio!)) {
       return 'La fecha de termino no puede ser anterior a la fecha de inicio';
     }
 
-    if (horaInicio == null || horaFin == null){
+    if (horaInicio == null || horaFin == null) {
       return 'Selecciona el horario de inicio y de termino';
     }
 
     if (fechaInicio!.year == fechaFin!.year &&
         fechaInicio!.month == fechaFin!.month &&
         fechaInicio!.day == fechaFin!.day &&
-        minutos(horaFin!) <= minutos(horaInicio!)){
+        minutos(horaFin!) <= minutos(horaInicio!)) {
       return 'La hora de termino debe de ser posterior a la hora de inicio';
     }
 
     return null;
   }
 
-  Future<void> guardarSolicitud() async{
+  Future<void> guardarSolicitud() async {
     if (guardando) return;
 
     if (!(llave.currentState?.validate() ?? false)) return;
-    
+
     final errorFechas = validarFechasYHorario();
     if (errorFechas != null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(errorFechas)),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(errorFechas)));
       return;
     }
 
     if (espacioSeleccionado == null) return;
 
+    final participantes =
+        int.tryParse(participantesControlles.text.trim()) ?? -1;
+
+    if (participantes > espacioSeleccionado!.capacidad) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text("Participantes no puede ser mayor a capacidad"),
+        ),
+      );
+      return;
+    }
+
+    if (participantes < 0) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text("Participantes no puede ser menor a cero"),
+        ),
+      );
+      return;
+    }
+
     setState(() => guardando = true);
 
-    try{
+    try {
       final ahora = DateTime.now();
       final prestamo = Prestamo(
         idPrestamo: 0,
@@ -176,7 +207,7 @@ class _PantallaNuevaState extends State<PantallaNueva>{
         horarioFin: horaTexto(horaFin),
         espacioId: espacioSeleccionado!.id,
         usuarioId: 0,
-        participantes: 0
+        participantes: participantes,
       );
 
       await loanCalls.guardarPrestamo(prestamo);
@@ -204,13 +235,17 @@ class _PantallaNuevaState extends State<PantallaNueva>{
         SnackBar(content: Text('No se pudo registrar la solicitud: $e')),
       );
     } finally {
-      if (mounted){
+      if (mounted) {
         setState(() => guardando = false);
       }
     }
   }
 
-  Widget campoFecha(String etiqueta, DateTime? fecha, VoidCallback alPresionar){
+  Widget campoFecha(
+    String etiqueta,
+    DateTime? fecha,
+    VoidCallback alPresionar,
+  ) {
     return InkWell(
       onTap: alPresionar,
       child: InputDecorator(
@@ -229,7 +264,7 @@ class _PantallaNuevaState extends State<PantallaNueva>{
     );
   }
 
-  Widget campoHora(String etiqueta, TimeOfDay? hora, VoidCallback alPresionar){
+  Widget campoHora(String etiqueta, TimeOfDay? hora, VoidCallback alPresionar) {
     return InkWell(
       onTap: alPresionar,
       child: InputDecorator(
@@ -271,7 +306,10 @@ class _PantallaNuevaState extends State<PantallaNueva>{
                   const Expanded(
                     child: Text(
                       'Solicitar préstamo de un espacio',
-                      style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+                      style: TextStyle(
+                        fontSize: 24,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                   ),
                 ],
@@ -319,8 +357,9 @@ class _PantallaNuevaState extends State<PantallaNueva>{
                       ),
                     );
                   }).toList(),
-                  validator: (valor) =>
-                      valor == null ? 'Selecciona el espacio que deseas solicitar.' : null,
+                  validator: (valor) => valor == null
+                      ? 'Selecciona el espacio que deseas solicitar.'
+                      : null,
                   onChanged: guardando
                       ? null
                       : (valor) => setState(() => espacioSeleccionado = valor),
@@ -331,9 +370,17 @@ class _PantallaNuevaState extends State<PantallaNueva>{
                 style: TextStyle(fontSize: 17, fontWeight: FontWeight.w600),
               ),
               const SizedBox(height: 12),
-              campoFecha('Fecha de inicio', fechaInicio, () => seleccionarFecha(true)),
+              campoFecha(
+                'Fecha de inicio',
+                fechaInicio,
+                () => seleccionarFecha(true),
+              ),
               const SizedBox(height: 14),
-              campoFecha('Fecha de término', fechaFin, () => seleccionarFecha(false)),
+              campoFecha(
+                'Fecha de término',
+                fechaFin,
+                () => seleccionarFecha(false),
+              ),
               const SizedBox(height: 20),
               const Text(
                 'Horario solicitado',
@@ -359,14 +406,28 @@ class _PantallaNuevaState extends State<PantallaNueva>{
                   ),
                 ],
               ),
+              const SizedBox(height: 12),
+              TextField(
+                controller: participantesControlles,
+                decoration: InputDecoration(
+                  labelText: "Participantes:",
+                  border: OutlineInputBorder(),
+                ),
+                keyboardType: TextInputType.number,
+                inputFormatters: <TextInputFormatter>[
+                  FilteringTextInputFormatter.digitsOnly,
+                ], // Only numbers can be entered
+              ),
               const SizedBox(height: 24),
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton.icon(
-                  onPressed: cargando ||
+                  onPressed:
+                      cargando ||
                           mensajeError != null ||
                           guardando ||
-                          espacios.isEmpty
+                          espacios.isEmpty ||
+                          participantesControlles.text == ''
                       ? null
                       : guardarSolicitud,
                   icon: guardando
@@ -376,7 +437,9 @@ class _PantallaNuevaState extends State<PantallaNueva>{
                           child: CircularProgressIndicator(strokeWidth: 2),
                         )
                       : const Icon(Icons.send),
-                  label: Text(guardando ? 'Enviando solicitud...' : 'Enviar solicitud'),
+                  label: Text(
+                    guardando ? 'Enviando solicitud...' : 'Enviar solicitud',
+                  ),
                   style: ElevatedButton.styleFrom(
                     padding: const EdgeInsets.symmetric(vertical: 15),
                     backgroundColor: const Color.fromARGB(255, 32, 70, 241),

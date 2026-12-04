@@ -105,15 +105,7 @@ class LoanCalls {
         'Content-Type': 'application/json',
         'Authorization': 'Bearer $token'
       },
-      body: jsonEncode({
-        'codigo': prestamo.codigo,
-        'estado': Prestamo.estadoToString(prestamo.estado),
-        'fechaInicio': prestamo.fechaInicio.toIso8601String().split('T').first,
-        'fechaFin': prestamo.fechaFin.toIso8601String().split('T').first,
-        'horarioInicio': prestamo.horarioInicio,
-        'horarioFin': prestamo.horarioFin,
-        'espacio_idEspacio': prestamo.espacioId
-      }),
+      body: jsonEncode(prestamo.toJson()),
     );
     if(res.statusCode == 201){
       final data = jsonDecode(res.body);

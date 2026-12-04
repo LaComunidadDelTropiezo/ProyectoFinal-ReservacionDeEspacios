@@ -122,7 +122,7 @@ class UserCalls {
     return false;
   }
 
-  Future<Usuario?> obtenerDatosUsuario() async {
+  Future<Usuario> obtenerDatosUsuario() async {
     final token = await secureStorage.read(key: 'jwt');
     if (token == null){
       throw Exception('No hay un token de sesion');
