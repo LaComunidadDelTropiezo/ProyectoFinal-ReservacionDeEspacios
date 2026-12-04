@@ -8,6 +8,10 @@ La ubicación identifica el espacio solicitado y las imágenes permiten registra
 
 
 # Requerimientos
+
+NOTA: Para utilizar la página web es necesario activar el contenido no seguro en el navegador
+Referencia: https://stackoverflow.com/questions/18321032/how-to-get-chrome-to-allow-mixed-content
+
 Se debe tener instalado lo siguiente para poder ejecutar el programa
 
 - Flutter
