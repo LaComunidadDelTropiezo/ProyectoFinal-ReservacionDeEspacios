@@ -134,6 +134,15 @@ const updatePrestamo = async (req, res) => {
       console.log('Prestamo no encontrado');
       return res.status(404).json({ mensaje: 'Prestamo no encontrado' });
     }
+
+    if(estado === 'cancelado' || estado === 'finalizado'){
+      const historia = await HistorialModel.postHistorial(id); 
+      if (historia === 0) {
+        console.log('Historial no actualizado');
+      } else {
+        console.log('Agregado a historial: '+id);
+      }
+    }
  
     res.json({ mensaje: 'Prestamo actualizado correctamente' }); 
     console.log('Prestamo actualizado correctamente');

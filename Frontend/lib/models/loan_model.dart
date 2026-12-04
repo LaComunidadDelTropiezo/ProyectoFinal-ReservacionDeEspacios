@@ -3,7 +3,7 @@ enum EstadoPrestamo { pendiente, enAtencion, finalizado, cancelado }
 class Prestamo {
   final int idPrestamo;
   final String codigo;
-  final EstadoPrestamo estado;
+  EstadoPrestamo estado;
   final DateTime fechaInicio;
   final DateTime fechaFin;
   final String horarioInicio;
@@ -58,6 +58,21 @@ class Prestamo {
     }
   }
 
+  void setEstado(String est){
+    switch(est.toLowerCase()){
+      case 'pendiente':
+        estado = EstadoPrestamo.pendiente;
+      case 'en atención':
+        estado = EstadoPrestamo.enAtencion;
+      case 'finalizado':
+        estado = EstadoPrestamo.finalizado;
+      case 'cancelado':
+       estado = EstadoPrestamo.cancelado;
+      default:
+        estado = EstadoPrestamo.pendiente;
+    }
+  }
+
   // De Prestamo a Mapa
   Map<String, dynamic> toJson() => {
     'idPrestamo': idPrestamo,
@@ -80,8 +95,10 @@ class Prestamo {
     // Conseguir sede
     //Espacio sede;
 
+    print(data);
+
     return Prestamo(
-      idPrestamo: int.tryParse(['idPrestamo'].toString()) ?? 0,
+      idPrestamo: int.tryParse(data['idPrestamo'].toString()) ?? 0,
       codigo: data['codigo']?.toString() ?? '',
       estado: estadoFromString(data['estado'] as String),
       //nombre: data['nombre'] as String,
