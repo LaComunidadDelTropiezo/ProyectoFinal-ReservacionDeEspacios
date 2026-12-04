@@ -199,7 +199,7 @@ class _PantallaNuevaState extends State<PantallaNueva> {
       final ahora = DateTime.now();
       final prestamo = Prestamo(
         idPrestamo: 0,
-        codigo: 'PRE-${ahora.microsecondsSinceEpoch}',
+        codigo: 'PRE-${ahora.microsecondsSinceEpoch.toString().substring(0,5)}${espacioSeleccionado!.id}',
         estado: EstadoPrestamo.pendiente,
         fechaInicio: fechaInicio!,
         fechaFin: fechaFin!,

@@ -68,6 +68,7 @@ CREATE TABLE `prestamo` (
   `horarioFin` time DEFAULT '00:00:00',
   `Espacio_idEspacio` int NOT NULL,
   `Usuarios_idUsuarios` int NOT NULL,
+  `cantidad_personas` int NOT NULL,
   PRIMARY KEY (`idPrestamo`),
   UNIQUE KEY `codigo_UNIQUE` (`codigo`),
   KEY `fk_Prestamo_Espacio_idx` (`Espacio_idEspacio`),

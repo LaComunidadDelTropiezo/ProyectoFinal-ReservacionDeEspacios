@@ -69,6 +69,7 @@ const postPrestamo = async (req, res) => {
   try {
     const usuarios_idUsuarios = req.user.id;
     const { codigo, estado, fechaInicio, fechaFin, horarioInicio, horarioFin, espacio_idEspacio, cantidad_personas } = req.body; 
+    console.log(codigo)
 
     if (!usuarios_idUsuarios || !codigo || !estado || !fechaInicio || !fechaFin || !horarioInicio || !horarioFin || !espacio_idEspacio || !cantidad_personas ){
       console.log(codigo, estado, fechaInicio, fechaFin, horarioInicio, horarioFin, espacio_idEspacio, usuarios_idUsuarios);
