@@ -28,10 +28,16 @@ async function postHistorial(idPrestamo) {
 
 async function getAllHistorial() {
     try {
-        const [rows] = await connection.query("SELECT * FROM historial");
+        const [rows] = await connection.query(`
+            SELECT p.*, h.idHistorial, h.archivado_en
+            FROM historial h
+            INNER JOIN prestamo p
+            ON h.prestamo_idPrestamo = p.idPrestamo
+        `);
+
         return rows;
     } catch (error) {
-        console.error("Error al conectarse con al base de datos", error);
+        console.error("Error al obtener historial:", error);
         return null;
     }
 }

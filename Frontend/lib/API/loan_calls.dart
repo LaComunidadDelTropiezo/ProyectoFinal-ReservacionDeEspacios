@@ -152,12 +152,14 @@ class LoanCalls {
       },
       body: jsonEncode({
         'codigo': prestamo.codigo,
-        'estado': Prestamo.estadoToString(prestamo.estado),
+        'estado': Prestamo.estadoToString(prestamo.estado).toLowerCase().trim(),
         'fechaInicio': prestamo.fechaInicio.toIso8601String().split('T').first,
         'fechaFin': prestamo.fechaFin.toIso8601String().split('T').first,
         'horarioInicio': prestamo.horarioInicio,
         'horarioFin': prestamo.horarioFin,
-        'espacio_idEspacio': prestamo.espacioId
+        'espacio_idEspacio': prestamo.espacioId,
+        'Usuarios_idUsuarios': prestamo.usuarioId,
+        'cantidad_personas': prestamo.participantes
       })
     );
 
